@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet } from "react-native";
 
 import { SpringDots } from "@/components/spring-dots";
@@ -24,22 +24,35 @@ const BLOCKS: { id: ClassItem["block"]; label: string }[] = [
 /** Edit one exercise inside a class: time, springs, set-up, cues, note. */
 export default function EditItem() {
   const { id, itemId } = useLocalSearchParams<{ id: string; itemId: string }>();
-  const router = useRouter();
-  const c = useColors();
   const cls = useClass(id);
   const items = useClassItems(id);
   const studios = useStudios();
-  const update = useUpdateClassItem();
-  const remove = useDeleteClassItem();
   const item = items.data?.find((i) => i.id === itemId);
   const brand = studios.data?.find((s) => s.id === cls.data?.studio_id)?.reformer_brand ?? "generic";
 
-  const [draft, setDraft] = useState<ClassItem | null>(null);
-  useEffect(() => {
-    if (item && !draft) setDraft(item);
-  }, [item, draft]);
+  if (!item) return <Screen />;
+  return <EditItemForm key={item.id} item={item} classId={id!} apparatus={cls.data?.apparatus ?? "reformer"} brand={brand} />;
+}
 
-  if (!draft) return <Screen />;
+function EditItemForm({
+  item,
+  classId,
+  apparatus,
+  brand,
+}: {
+  item: ClassItem;
+  classId: string;
+  apparatus: "mat" | "reformer";
+  brand: "balanced_body" | "merrithew" | "generic";
+}) {
+  const router = useRouter();
+  const c = useColors();
+  const update = useUpdateClassItem();
+  const remove = useDeleteClassItem();
+  const [draft, setDraft] = useState<ClassItem>(item);
+  const id = classId;
+  const itemId = item.id;
+  const cls = { data: { apparatus } };
 
   const springs: SpringSetting = draft.springs ?? {};
   const bump = (w: keyof SpringSetting, d: number) => {
@@ -50,17 +63,17 @@ export default function EditItem() {
 
   async function save() {
     await update.mutateAsync({
-      id: draft!.id,
+      id: draft.id,
       class_id: id!,
-      name: draft!.name,
-      duration_sec: draft!.duration_sec,
-      springs: draft!.springs && Object.keys(draft!.springs).length ? draft!.springs : null,
-      bar: draft!.bar,
-      headrest: draft!.headrest,
-      straps: draft!.straps,
-      cues: draft!.cues,
-      note: draft!.note,
-      block: draft!.block,
+      name: draft.name,
+      duration_sec: draft.duration_sec,
+      springs: draft.springs && Object.keys(draft.springs).length ? draft.springs : null,
+      bar: draft.bar,
+      headrest: draft.headrest,
+      straps: draft.straps,
+      cues: draft.cues,
+      note: draft.note,
+      block: draft.block,
     });
     router.back();
   }

@@ -2,7 +2,7 @@
   "name": "springbook",
   "private": true,
   "version": "0.0.1",
-  "description": "Spring Notes — class planning and money for freelance Pilates instructors",
+  "description": "Spring Notes \u2014 class planning and money for freelance Pilates instructors",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -14,8 +14,7 @@
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
     "db:push": "supabase db push",
-    "db:types": "supabase gen types typescript --local > packages/shared/src/database.types.ts",
-    "lint": "expo lint"
+    "db:types": "supabase gen types typescript --local > packages/shared/src/database.types.ts"
   },
   "devDependencies": {
     "supabase": "^2",

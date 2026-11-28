@@ -53,7 +53,7 @@ export default function RunThrough() {
       {done ? (
         <Pressable style={styles.center} onPress={() => router.replace({ pathname: "/(tabs)/plan/[id]/log", params: { id: id! } })}>
           <Text variant="display" style={{ textAlign: "center" }}>
-            That's the class.
+            That&apos;s the class.
           </Text>
           <Text tone="textSecondary" style={{ textAlign: "center", marginTop: Spacing.md }}>
             Tap to log it and add a note.
