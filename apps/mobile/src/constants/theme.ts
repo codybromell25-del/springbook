@@ -1,7 +1,7 @@
 /**
  * Spring Notes design tokens — editorial letterpress.
- * Mirrors packages/shared/src/theme.ts. Cream paper, deep ink, Panchang for
- * (now Panchang) for headings and numbers, Instrument Sans for UI, small-caps eyebrows, hairline
+ * Mirrors packages/shared/src/theme.ts. Cream paper, deep ink, Instrument Serif for
+ * for headings and numbers, Instrument Sans for UI, small-caps eyebrows, hairline
  * rules, one terracotta accent. Spring colours are the only other colour.
  */
 export const Colors = {
@@ -40,11 +40,11 @@ export const Colors = {
 export type ThemeColor = keyof typeof Colors.light;
 
 export const Fonts = {
-  /** Display face — Panchang (ITF Free Font License; .otf files git-ignored, see assets/fonts/README.md). */
-  serif: "Panchang-Semibold",
-  serifRegular: "Panchang-Medium",
-  serifStrong: "Panchang-Bold",
-  serifItalic: "Panchang-Light",
+  /** Display face — Instrument Serif (SIL OFL). Swap for Eighties Comeback if licensed later. */
+  serif: "InstrumentSerif_400Regular",
+  serifRegular: "InstrumentSerif_400Regular",
+  serifStrong: "InstrumentSerif_400Regular",
+  serifItalic: "InstrumentSerif_400Regular_Italic",
   sans: "InstrumentSans_400Regular",
   sansMedium: "InstrumentSans_500Medium",
   sansSemiBold: "InstrumentSans_600SemiBold",
@@ -54,15 +54,15 @@ export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 } as cons
 export const Radius = { sm: 4, md: 8, lg: 12, pill: 999 } as const;
 
 export const Type = {
-  title: { fontFamily: Fonts.serif, fontSize: 30, lineHeight: 34, letterSpacing: -0.3 },
-  heading: { fontFamily: Fonts.serifRegular, fontSize: 20, lineHeight: 24, letterSpacing: -0.2 },
+  title: { fontFamily: Fonts.serif, fontSize: 38, lineHeight: 40, letterSpacing: -0.4 },
+  heading: { fontFamily: Fonts.serif, fontSize: 25, lineHeight: 28, letterSpacing: -0.2 },
   /** Big numbers (money, counters) */
-  numeral: { fontFamily: Fonts.serif, fontSize: 28, lineHeight: 32, letterSpacing: -0.5 },
+  numeral: { fontFamily: Fonts.serif, fontSize: 34, lineHeight: 36, letterSpacing: -0.5 },
   body: { fontFamily: Fonts.sans, fontSize: 16, lineHeight: 22 },
   bodyStrong: { fontFamily: Fonts.sansSemiBold, fontSize: 16, lineHeight: 22 },
   small: { fontFamily: Fonts.sans, fontSize: 13, lineHeight: 18 },
   /** Small-caps section label */
   eyebrow: { fontFamily: Fonts.sansMedium, fontSize: 11, lineHeight: 14, letterSpacing: 1.6, textTransform: "uppercase" as const },
   /** Run-through "now" exercise — readable across a room */
-  display: { fontFamily: Fonts.serif, fontSize: 40, lineHeight: 44, letterSpacing: -0.8 },
+  display: { fontFamily: Fonts.serif, fontSize: 52, lineHeight: 54, letterSpacing: -0.8 },
 } as const;

@@ -36,8 +36,8 @@ export const palette = {
 export type Palette = typeof palette.light;
 
 export const fonts = {
-  /** Headings, numbers, display — Panchang (ITF Free Font License via Fontshare) */
-  display: "Panchang",
+  /** Headings, numbers, display — Instrument Serif (SIL OFL); Eighties Comeback is the paid upgrade path */
+  display: "Instrument Serif",
   /** Body and UI — Instrument Sans */
   sans: "Instrument Sans",
 } as const;

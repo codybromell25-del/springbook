@@ -68,7 +68,7 @@
   --color-spring-red: var(--spring-red);
   --color-spring-green: var(--spring-green);
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Panchang", "Instrument Sans", system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
   --font-serif: var(--font-display);
 }
 
@@ -127,20 +127,20 @@ body::before {
 
 /* ---------- Typography utilities ---------- */
 
-/* Display: Panchang semibold. */
+/* Display: Instrument Serif. */
 .font-display {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
   text-wrap: balance;
 }
 
-/* Headings and sub-headings: Panchang medium. */
+/* Headings and sub-headings: Instrument Serif. */
 .font-heading {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.005em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -148,7 +148,7 @@ body::before {
 /* Numerals, prices, counters. */
 .font-numeral {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "lnum", "tnum";
   letter-spacing: -0.02em;

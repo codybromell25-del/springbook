@@ -52,7 +52,11 @@ export default function Home() {
           <Eyebrow>{today}</Eyebrow>
           <Text variant="title" style={{ marginTop: 4 }}>
             {greeting()}
-            {firstName ? `, ${firstName}` : ""}
+            {firstName ? (
+              <Text variant="title" style={{ fontFamily: Fonts.serifItalic }}>
+                , {firstName}
+              </Text>
+            ) : null}
           </Text>
         </View>
 
@@ -112,13 +116,13 @@ export default function Home() {
         <Spacer size="sm" />
         <Row style={{ alignItems: "flex-start" }}>
           <View style={{ flex: 1 }}>
-            <Text variant="numeral" style={{ fontSize: 24, lineHeight: 28 }} numberOfLines={1} adjustsFontSizeToFit>{formatMoney(owedTotal)}</Text>
+            <Text variant="numeral" numberOfLines={1} adjustsFontSizeToFit>{formatMoney(owedTotal)}</Text>
             <Text variant="small" tone="textSecondary">
               owed across {owed.size} {owed.size === 1 ? "studio" : "studios"}
             </Text>
           </View>
           <View style={{ flex: 1 }}>
-            <Text variant="numeral" style={{ fontSize: 24, lineHeight: 28 }} numberOfLines={1} adjustsFontSizeToFit>{formatMoney(yearTotal)}</Text>
+            <Text variant="numeral" numberOfLines={1} adjustsFontSizeToFit>{formatMoney(yearTotal)}</Text>
             <Text variant="small" tone="textSecondary">
               earned in {new Date().getFullYear()}
             </Text>
@@ -133,7 +137,7 @@ export default function Home() {
               <Row style={[styles.studioRow, { borderBottomColor: c.border }]}>
                 <Text style={{ color: c.brass, fontSize: 8 }}>◆</Text>
                 <Text style={{ flex: 1 }}>{s.name}</Text>
-                <Text style={{ fontFamily: Fonts.serif, fontSize: 15 }}>{formatMoney(owed.get(s.id)!, s.currency)}</Text>
+                <Text style={{ fontFamily: Fonts.serif, fontSize: 20 }}>{formatMoney(owed.get(s.id)!, s.currency)}</Text>
                 <Ionicons name="chevron-forward" size={14} color={c.textMuted} />
               </Row>
             </Pressable>

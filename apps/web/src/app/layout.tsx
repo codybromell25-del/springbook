@@ -1,9 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+
+/* Display — Instrument Serif (SIL OFL). Condensed, high-contrast, true italic. */
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 /* Body and UI. */
 const instrumentSans = Instrument_Sans({
@@ -56,11 +65,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${instrumentSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${instrumentSerif.variable} ${instrumentSans.variable} h-full antialiased`}>
       <head>
-        {/* Panchang via Fontshare CDN — permitted by the ITF Free Font License; keeps font files out of the public repo. */}
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@300,400,500,600,700&display=swap" />
       </head>
       <body className="min-h-full flex flex-col">
         <SiteHeader />

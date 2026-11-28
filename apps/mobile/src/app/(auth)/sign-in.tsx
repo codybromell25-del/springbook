@@ -62,11 +62,11 @@ export default function SignIn() {
         <View style={styles.wrap}>
           <Eyebrow>For Pilates instructors</Eyebrow>
           <Spacer size="sm" />
-          <Text variant="display" style={{ fontSize: 44, lineHeight: 46 }}>
-            Spring{"\n"}Notes
+          <Text variant="display" style={{ fontFamily: Fonts.serifItalic, fontSize: 56, lineHeight: 58 }}>
+            Spring Notes
           </Text>
           <Spacer size="sm" />
-          <Text style={{ fontFamily: Fonts.serifItalic, fontSize: 18, lineHeight: 24 }} tone="textSecondary">
+          <Text style={{ fontFamily: Fonts.serif, fontSize: 22, lineHeight: 28 }} tone="textSecondary">
             Plan your classes. Know what you&apos;re owed.
           </Text>
           <Rule ornament style={{ marginVertical: Spacing.xl }} />

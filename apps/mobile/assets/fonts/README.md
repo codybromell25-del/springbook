@@ -1,6 +1,4 @@
 # Fonts
 
-Panchang (Indian Type Foundry, via Fontshare) — ITF Free Font License, see `docs/licences/Panchang-ITF-FFL.txt`.
-Free for commercial use and app embedding, but the licence forbids public redistribution, so the `.otf` files are
-git-ignored while this repo is public. Download `Panchang_Complete.zip` from https://www.fontshare.com/fonts/panchang
-and drop `Panchang-{Light,Regular,Medium,Semibold,Bold}.otf` in this folder.
+Display: Instrument Serif · UI: Instrument Sans — both SIL Open Font License, loaded via `@expo-google-fonts/*`.
+Upgrade path: Eighties Comeback Serif (Creative Market, paid; needs the App licence for embedding) — drop the OTFs here and point `Fonts` in `src/constants/theme.ts` at them.

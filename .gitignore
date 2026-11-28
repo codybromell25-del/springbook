@@ -46,6 +46,3 @@ npm-debug.log*
 coverage/
 *.tsbuildinfo
 
-# Licensed fonts — ITF FFL forbids public redistribution; keep out of the public repo (fine once repo is private)
-apps/mobile/assets/fonts/*.otf
-apps/mobile/assets/fonts/*.ttf

@@ -123,7 +123,7 @@ export default function Home() {
         <p className="font-heading mt-6 max-w-3xl text-[1.625rem] leading-[1.35] sm:text-[2.125rem]">
           Most instructors teach for two to five studios a week. The plans are in a notebook,
           the springs are in your head, the phone is propped on the reformer, and who owes what
-          is in a spreadsheet. <span className="text-accent">Spring Notes puts all four in one place.</span>
+          is in a spreadsheet. <span className="italic text-accent">Spring Notes puts all four in one place.</span>
         </p>
       </section>
 

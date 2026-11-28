@@ -1,3 +1,4 @@
+import { InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic } from "@expo-google-fonts/instrument-serif";
 import { InstrumentSans_400Regular, InstrumentSans_500Medium, InstrumentSans_600SemiBold, useFonts } from "@expo-google-fonts/instrument-sans";
 import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
 import { Stack, useRouter, useSegments } from "expo-router";
@@ -38,10 +39,8 @@ function AuthGate({ fontsReady }: { fontsReady: boolean }) {
 export default function RootLayout() {
   const scheme = useColorScheme();
   const [fontsReady] = useFonts({
-    "Panchang-Light": require("../../assets/fonts/Panchang-Light.otf"),
-    "Panchang-Medium": require("../../assets/fonts/Panchang-Medium.otf"),
-    "Panchang-Semibold": require("../../assets/fonts/Panchang-Semibold.otf"),
-    "Panchang-Bold": require("../../assets/fonts/Panchang-Bold.otf"),
+    InstrumentSerif_400Regular,
+    InstrumentSerif_400Regular_Italic,
     InstrumentSans_400Regular,
     InstrumentSans_500Medium,
     InstrumentSans_600SemiBold,

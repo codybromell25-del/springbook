@@ -153,7 +153,7 @@ function UpNext() {
         className="font-serif mt-1 text-[15px] leading-[1.15] tracking-[-0.01em] text-ink"
         style={{ fontVariationSettings: '"opsz" 36, "SOFT" 20' }}
       >
-        Reformer 55 <span className="text-ink-soft font-normal">· Intermediate</span>
+        Reformer 55 <span className="italic text-ink-soft">· Intermediate</span>
       </p>
       <div className="mt-2 flex items-center gap-[5px]">
         {sequence.map((s, i) => (

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-/** Wordmark: Panchang, set like a printed masthead. */
+/** Wordmark: Instrument Serif italic, set like a printed masthead. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link
@@ -19,7 +19,7 @@ export function Logo({ className = "" }: { className?: string }) {
         />
       </svg>
       <span
-        className="font-display text-[1.2rem] leading-none tracking-[-0.02em]"
+        className="font-display italic text-[1.45rem] leading-none tracking-[-0.01em]"
         style={{ fontVariationSettings: '"opsz" 36, "SOFT" 40' }}
       >
         {site.name}
