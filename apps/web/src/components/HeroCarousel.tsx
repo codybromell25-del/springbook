@@ -239,7 +239,7 @@ export function HeroCarousel({ className = "" }: { className?: string }) {
 
                 {/* Phone: shown in full (no crop), 24px horizontal slide + fade */}
                 <div
-                  className={`absolute top-[236px] transition-[opacity,transform] duration-[350ms] ease-out motion-reduce:transition-none sm:top-[252px] ${
+                  className={`absolute top-[216px] transition-[opacity,transform] duration-[350ms] ease-out motion-reduce:transition-none sm:top-[252px] ${
                     s.centred ? "left-1/2" : "right-9 sm:right-4"
                   }`}
                   style={{
