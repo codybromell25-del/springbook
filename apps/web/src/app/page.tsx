@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PhoneMock } from "@/components/PhoneMock";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { StoreBadges } from "@/components/StoreBadges";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { site } from "@/lib/site";
@@ -110,8 +110,8 @@ export default function Home() {
             <StoreBadges className="mt-6" />
           </div>
         </div>
-        <div className="lg:justify-self-end">
-          <PhoneMock />
+        <div className="flex justify-center lg:justify-self-end">
+          <HeroCarousel />
         </div>
       </section>
 

@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
-type Spring = "yellow" | "blue" | "red" | "green";
+export type Spring = "yellow" | "blue" | "red" | "green";
 
-const springClass: Record<Spring, string> = {
+export const springClass: Record<Spring, string> = {
   yellow: "bg-spring-yellow",
   blue: "bg-spring-blue",
   red: "bg-spring-red",
@@ -106,9 +106,24 @@ function IconPerson({ size = 14, className }: IconProps) {
   );
 }
 
+/** A row of spring-colour dots, shared by every screen. */
+export function SpringDots({ springs, size = 7 }: { springs: Spring[]; size?: number }) {
+  return (
+    <span className="inline-flex items-center gap-[5px]">
+      {springs.map((s, i) => (
+        <span
+          key={i}
+          className={`rounded-full ${springClass[s]}`}
+          style={{ width: size, height: size }}
+        />
+      ))}
+    </span>
+  );
+}
+
 /* ---------- Status-bar glyphs ---------- */
 
-function StatusGlyphs() {
+export function StatusGlyphs() {
   return (
     <span className="inline-flex items-center gap-[5px] text-ink">
       {/* Signal */}
@@ -136,11 +151,25 @@ function StatusGlyphs() {
 
 /* ---------- Screen sections ---------- */
 
-function Eyebrow({ children, brass = false }: { children: ReactNode; brass?: boolean }) {
+export function ScreenEyebrow({
+  children,
+  brass = false,
+  className = "",
+}: {
+  children: ReactNode;
+  brass?: boolean;
+  className?: string;
+}) {
   return (
-    <p className={`eyebrow !text-[9px] !tracking-[0.16em] leading-none ${brass ? "eyebrow-brass" : ""}`}>{children}</p>
+    <p
+      className={`eyebrow !text-[9px] !tracking-[0.16em] leading-none ${brass ? "eyebrow-brass" : ""} ${className}`}
+    >
+      {children}
+    </p>
   );
 }
+
+const Eyebrow = ScreenEyebrow;
 
 function UpNext() {
   return (
@@ -251,7 +280,92 @@ function TabBar() {
   );
 }
 
-/** The hero visual: a phone showing the Spring Notes Home dashboard. */
+/* ---------- Device frame ---------- */
+
+/** Phone body: 300×640 CSS device. Children render inside the screen (status row included). */
+export function Phone({
+  children,
+  className = "",
+  style,
+}: {
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <div
+      className={`relative h-[640px] w-[300px] rounded-[44px] p-[9px] ${className}`}
+      style={{
+        backgroundColor: "var(--phone-bezel)",
+        boxShadow: "inset 0 0 0 1px var(--phone-bezel-edge)",
+        ...style,
+      }}
+    >
+      {/* Screen */}
+      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[36px] bg-paper px-[17px] pb-[10px] pt-[12px] text-ink">
+        {/* Dynamic island */}
+        <div
+          className="absolute left-1/2 top-[10px] h-[20px] w-[76px] -translate-x-1/2 rounded-full"
+          style={{ backgroundColor: "var(--phone-bezel)" }}
+        />
+
+        {/* Status row */}
+        <div className="flex items-center justify-between px-1 pt-[2px]">
+          <span className="font-numeral text-[12px] leading-none text-ink">9:41</span>
+          <StatusGlyphs />
+        </div>
+
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** The Home dashboard screen content (goes inside <Phone />). */
+export function HomeScreen() {
+  return (
+    <>
+      {/* Greeting */}
+      <div className="mt-5">
+        <Eyebrow brass>Friday 28 November</Eyebrow>
+        <p className="font-display mt-1.5 text-[26px] leading-[1.02] text-ink">
+          Good morning, Catherine
+        </p>
+      </div>
+
+      {/* Up next */}
+      <div className="mt-4">
+        <Eyebrow>Up next</Eyebrow>
+        <div className="mt-2">
+          <UpNext />
+        </div>
+      </div>
+
+      {/* This month */}
+      <div className="mt-4 border-t border-rule pt-3">
+        <Eyebrow>This month</Eyebrow>
+        <div className="mt-2.5">
+          <ThisMonth />
+        </div>
+      </div>
+
+      {/* Quick */}
+      <div className="mt-4">
+        <Eyebrow>Quick</Eyebrow>
+        <div className="mt-2">
+          <Quick />
+        </div>
+      </div>
+
+      {/* Tab bar pinned to the bottom */}
+      <div className="mt-auto">
+        <TabBar />
+      </div>
+    </>
+  );
+}
+
+/** The original hero visual: a tilted phone showing the Spring Notes Home dashboard. */
 export function PhoneMock({ className = "" }: { className?: string }) {
   return (
     <div className={`relative mx-auto w-fit select-none ${className}`}>
@@ -268,67 +382,9 @@ export function PhoneMock({ className = "" }: { className?: string }) {
         <div className="relative -rotate-3 transform-gpu">
           {/* Flat paper "shadow sheet" behind the device — no blur. */}
           <div className="absolute inset-0 translate-x-[14px] translate-y-[16px] rounded-[44px] border border-rule bg-paper2" />
-
-          {/* Device body */}
-          <div
-            className="relative h-[640px] w-[300px] rounded-[44px] p-[9px]"
-            style={{
-              backgroundColor: "var(--phone-bezel)",
-              boxShadow: "inset 0 0 0 1px var(--phone-bezel-edge)",
-            }}
-          >
-            {/* Screen */}
-            <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[36px] bg-paper px-[17px] pb-[10px] pt-[12px] text-ink">
-              {/* Dynamic island */}
-              <div
-                className="absolute left-1/2 top-[10px] h-[20px] w-[76px] -translate-x-1/2 rounded-full"
-                style={{ backgroundColor: "var(--phone-bezel)" }}
-              />
-
-              {/* Status row */}
-              <div className="flex items-center justify-between px-1 pt-[2px]">
-                <span className="font-numeral text-[12px] leading-none text-ink">9:41</span>
-                <StatusGlyphs />
-              </div>
-
-              {/* Greeting */}
-              <div className="mt-5">
-                <Eyebrow brass>Friday 28 November</Eyebrow>
-                <p className="font-display mt-1.5 text-[26px] leading-[1.02] text-ink">
-                  Good morning, Catherine
-                </p>
-              </div>
-
-              {/* Up next */}
-              <div className="mt-4">
-                <Eyebrow>Up next</Eyebrow>
-                <div className="mt-2">
-                  <UpNext />
-                </div>
-              </div>
-
-              {/* This month */}
-              <div className="mt-4 border-t border-rule pt-3">
-                <Eyebrow>This month</Eyebrow>
-                <div className="mt-2.5">
-                  <ThisMonth />
-                </div>
-              </div>
-
-              {/* Quick */}
-              <div className="mt-4">
-                <Eyebrow>Quick</Eyebrow>
-                <div className="mt-2">
-                  <Quick />
-                </div>
-              </div>
-
-              {/* Tab bar pinned to the bottom */}
-              <div className="mt-auto">
-                <TabBar />
-              </div>
-            </div>
-          </div>
+          <Phone>
+            <HomeScreen />
+          </Phone>
         </div>
       </div>
     </div>
