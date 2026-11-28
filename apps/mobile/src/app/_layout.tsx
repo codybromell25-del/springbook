@@ -23,7 +23,7 @@ function AuthGate({ fontsReady }: { fontsReady: boolean }) {
     if (loading || !fontsReady) return;
     const inAuth = segments[0] === "(auth)";
     if (!session && !inAuth) router.replace("/(auth)/sign-in");
-    else if (session && inAuth) router.replace("/(tabs)/plan");
+    else if (session && inAuth) router.replace("/(tabs)/home");
     SplashScreen.hideAsync();
   }, [session, loading, fontsReady, segments, router]);
 
@@ -39,6 +39,7 @@ function AuthGate({ fontsReady }: { fontsReady: boolean }) {
 export default function RootLayout() {
   const scheme = useColorScheme();
   const [fontsReady] = useFonts({
+    Zaslia: require("../../assets/fonts/Zaslia.otf"),
     Fraunces_400Regular,
     Fraunces_400Regular_Italic,
     Fraunces_600SemiBold,

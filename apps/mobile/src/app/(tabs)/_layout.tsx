@@ -26,6 +26,7 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontFamily: Fonts.sansMedium, fontSize: 11, letterSpacing: 0.6, textTransform: "uppercase" },
       }}
     >
+      <Tabs.Screen name="home" options={{ title: "Home", tabBarIcon: icon("home-outline") }} />
       <Tabs.Screen name="plan" options={{ title: "Plan", tabBarIcon: icon("list-outline") }} />
       <Tabs.Screen name="library" options={{ title: "Library", tabBarIcon: icon("book-outline") }} />
       <Tabs.Screen name="money" options={{ title: "Money", tabBarIcon: icon("receipt-outline") }} />

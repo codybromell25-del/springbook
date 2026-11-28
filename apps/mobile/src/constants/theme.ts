@@ -40,8 +40,10 @@ export const Colors = {
 export type ThemeColor = keyof typeof Colors.light;
 
 export const Fonts = {
-  serif: "Fraunces_600SemiBold",
+  /** Display face — Zaslia (licensed separately; file git-ignored). */
+  serif: "Zaslia",
   serifRegular: "Fraunces_400Regular",
+  serifStrong: "Fraunces_600SemiBold",
   serifItalic: "Fraunces_400Regular_Italic",
   sans: "InstrumentSans_400Regular",
   sansMedium: "InstrumentSans_500Medium",
@@ -52,15 +54,15 @@ export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 } as cons
 export const Radius = { sm: 4, md: 8, lg: 12, pill: 999 } as const;
 
 export const Type = {
-  title: { fontFamily: Fonts.serif, fontSize: 32, lineHeight: 36, letterSpacing: -0.6 },
-  heading: { fontFamily: Fonts.serif, fontSize: 22, lineHeight: 26, letterSpacing: -0.3 },
+  title: { fontFamily: Fonts.serif, fontSize: 34, lineHeight: 38, letterSpacing: 0.5 },
+  heading: { fontFamily: Fonts.serif, fontSize: 22, lineHeight: 26, letterSpacing: 0.6 },
   /** Big numbers (money, counters) */
-  numeral: { fontFamily: Fonts.serif, fontSize: 28, lineHeight: 32, letterSpacing: -0.4 },
+  numeral: { fontFamily: Fonts.serifStrong, fontSize: 30, lineHeight: 34, letterSpacing: -0.4 },
   body: { fontFamily: Fonts.sans, fontSize: 16, lineHeight: 22 },
   bodyStrong: { fontFamily: Fonts.sansSemiBold, fontSize: 16, lineHeight: 22 },
   small: { fontFamily: Fonts.sans, fontSize: 13, lineHeight: 18 },
   /** Small-caps section label */
   eyebrow: { fontFamily: Fonts.sansMedium, fontSize: 11, lineHeight: 14, letterSpacing: 1.6, textTransform: "uppercase" as const },
   /** Run-through "now" exercise — readable across a room */
-  display: { fontFamily: Fonts.serif, fontSize: 46, lineHeight: 50, letterSpacing: -1 },
+  display: { fontFamily: Fonts.serif, fontSize: 48, lineHeight: 54, letterSpacing: 1 },
 } as const;

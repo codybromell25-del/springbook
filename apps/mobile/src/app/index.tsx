@@ -5,5 +5,5 @@ import { useAuth } from "@/lib/auth";
 export default function Index() {
   const { session, loading } = useAuth();
   if (loading) return null;
-  return <Redirect href={session ? "/(tabs)/plan" : "/(auth)/sign-in"} />;
+  return <Redirect href={session ? "/(tabs)/home" : "/(auth)/sign-in"} />;
 }

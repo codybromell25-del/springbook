@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -12,6 +13,16 @@ const fraunces = Fraunces({
   display: "swap",
   style: ["normal", "italic"],
   axes: ["opsz", "SOFT"],
+});
+
+/* Display face — Zaslia (licensed separately; file is git-ignored, see fonts/Zaslia-LICENSE.txt).
+   Falls back to Fraunces if the file is missing. */
+const zaslia = localFont({
+  src: "./fonts/Zaslia.otf",
+  variable: "--font-zaslia",
+  display: "swap",
+  weight: "400",
+  fallback: ["Fraunces", "Georgia", "serif"],
 });
 
 /* Body and UI. */
@@ -65,7 +76,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${instrumentSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${zaslia.variable} ${fraunces.variable} ${instrumentSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>

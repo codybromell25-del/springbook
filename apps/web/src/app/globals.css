@@ -23,6 +23,9 @@
   --spring-blue: #4a7fc4;
   --spring-red: #c94a44;
   --spring-green: #4f9a66;
+  /* Hero phone mock: the device body stays dark in both schemes. */
+  --phone-bezel: #1c1a17;
+  --phone-bezel-edge: #3a352d;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -43,6 +46,8 @@
     --spring-blue: #6a9ad8;
     --spring-red: #d9655e;
     --spring-green: #67ad7d;
+    --phone-bezel: #0b0a09;
+    --phone-bezel-edge: #3b352c;
   }
 }
 
@@ -64,6 +69,7 @@
   --color-spring-green: var(--spring-green);
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-serif: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-display: var(--font-zaslia), var(--font-fraunces), Georgia, serif;
 }
 
 html {
@@ -123,20 +129,18 @@ body::before {
 
 /* Display serif: Fraunces at its largest optical size, slightly softened. */
 .font-display {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 400;
-  font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 0;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+  letter-spacing: 0;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
 /* Headings and sub-headings: Fraunces at text optical size. */
 .font-heading {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 400;
-  font-variation-settings: "opsz" 48, "SOFT" 20, "WONK" 0;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.005em;
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -144,7 +148,7 @@ body::before {
 /* Numerals, prices, counters. */
 .font-numeral {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 500;
   font-variation-settings: "opsz" 96, "SOFT" 10, "WONK" 0;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "lnum", "tnum";

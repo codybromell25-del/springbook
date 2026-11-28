@@ -45,3 +45,7 @@ supabase/.env
 npm-debug.log*
 coverage/
 *.tsbuildinfo
+
+# Licensed fonts — not redistributable; keep out of the public repo
+apps/mobile/assets/fonts/Zaslia.otf
+apps/web/src/app/fonts/Zaslia.otf
