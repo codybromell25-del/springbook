@@ -78,17 +78,17 @@ export function PhoneMock({ className = "" }: { className?: string }) {
       />
       <div className="relative rounded-[4px] border border-rule bg-paper2 px-6 pb-6 pt-5 text-[12.5px] leading-tight text-ink">
         {/* Masthead */}
-        <div className="flex items-end justify-between border-b border-rule pb-3">
-          <div>
+        <div className="flex items-end justify-between gap-4 border-b border-rule pb-3">
+          <div className="min-w-0">
             <p className="eyebrow">Tue 6 Jan · Studio Nine</p>
             <p
-              className="font-serif mt-1.5 text-[1.25rem] leading-none tracking-[-0.015em]"
+              className="font-serif mt-1.5 text-[1.125rem] leading-[1.15] tracking-[-0.015em]"
               style={{ fontVariationSettings: '"opsz" 36, "SOFT" 20' }}
             >
               Reformer <span className="italic text-ink-soft">· Intermediate</span>
             </p>
           </div>
-          <div className="text-right">
+          <div className="shrink-0 text-right">
             <p className="font-numeral text-[1.375rem] leading-none text-ink">
               {total}
               <span className="text-ink-muted">&apos;</span>
