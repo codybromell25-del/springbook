@@ -3,7 +3,9 @@
 /*
  * Spring Notes — "editorial letterpress".
  * Tokens mirror packages/shared/src/theme.ts so the site and the app read as one product.
- * Light = paper palette; dark = night-ink palette.
+ * The site is always light (paper) regardless of the OS colour scheme — see color-scheme below.
+ * Palette is black & white only: --accent and --brass resolve to ink tones. The four spring
+ * colours are the only other colour on the page.
  */
 :root {
   color-scheme: light;
@@ -14,42 +16,22 @@
   --ink-soft: #5b564d;
   --ink-muted: #948c7e;
   --rule: #d6ccb9;
-  --accent: #b4533a;
-  --accent-ink: #f8f3ea;
-  --brass: #a67f3c;
+  /* Ink-based accents: no gold, no terracotta. */
+  --accent: var(--ink);
+  --accent-ink: var(--paper);
+  --ink-hover: #2e2b26;
+  --brass: var(--ink-muted);
   --danger: #9c2f2f;
   /* Spring colours — the only other colour on the page. */
   --spring-yellow: #e2b93b;
   --spring-blue: #4a7fc4;
   --spring-red: #c94a44;
   --spring-green: #4f9a66;
-  /* Hero phone mock: the device body stays dark in both schemes. */
+  /* Hero phone mock: the device body is always dark ink. */
   --phone-bezel: #1c1a17;
   --phone-bezel-edge: #3a352d;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #161411;
-    --paper2: #201d18;
-    --paper3: #2a261f;
-    --ink: #f1ead9;
-    --ink-soft: #b8af9e;
-    --ink-muted: #7d7566;
-    --rule: #35302a;
-    --accent: #d9775c;
-    --accent-ink: #1a1512;
-    --brass: #c9a35e;
-    --danger: #e06b6b;
-    --spring-yellow: #e9c457;
-    --spring-blue: #6a9ad8;
-    --spring-red: #d9655e;
-    --spring-green: #67ad7d;
-    --phone-bezel: #0b0a09;
-    --phone-bezel-edge: #3b352c;
-  }
-}
 
 @theme inline {
   --color-paper: var(--paper);
@@ -63,12 +45,13 @@
   --color-accent-ink: var(--accent-ink);
   --color-brass: var(--brass);
   --color-danger: var(--danger);
+  --color-ink-hover: var(--ink-hover);
   --color-spring-yellow: var(--spring-yellow);
   --color-spring-blue: var(--spring-blue);
   --color-spring-red: var(--spring-red);
   --color-spring-green: var(--spring-green);
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
+  --font-display: var(--font-display-serif), "Iowan Old Style", Georgia, serif;
   --font-serif: var(--font-display);
 }
 
@@ -82,7 +65,8 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 400;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -102,12 +86,6 @@ body::before {
   background-size: 160px 160px;
 }
 
-@media (prefers-color-scheme: dark) {
-  body::before {
-    mix-blend-mode: screen;
-    opacity: 0.03;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -127,21 +105,21 @@ body::before {
 
 /* ---------- Typography utilities ---------- */
 
-/* Display: Instrument Serif. */
+/* Display: DM Serif Display. */
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 0.98;
+  letter-spacing: -0.02em;
+  line-height: 1;
   text-wrap: balance;
 }
 
-/* Headings and sub-headings: Instrument Serif. */
+/* Headings and sub-headings: DM Serif Display. */
 .font-heading {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 
@@ -219,9 +197,9 @@ body::before {
   border: 1px solid var(--ink);
 }
 .btn-primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink-hover);
+  border-color: var(--ink-hover);
+  color: var(--paper);
 }
 .btn-accent {
   background: var(--accent);
@@ -229,9 +207,9 @@ body::before {
   border: 1px solid var(--accent);
 }
 .btn-accent:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background: var(--ink-hover);
+  border-color: var(--ink-hover);
+  color: var(--accent-ink);
 }
 .btn-outline {
   background: transparent;
@@ -239,7 +217,8 @@ body::before {
   border: 1px solid var(--ink);
 }
 .btn-outline:hover {
-  background: var(--ink);
+  background: var(--ink-hover);
+  border-color: var(--ink-hover);
   color: var(--paper);
 }
 .btn-sm {

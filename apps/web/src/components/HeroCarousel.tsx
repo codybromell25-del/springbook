@@ -190,7 +190,7 @@ export function HeroCarousel({ className = "" }: { className?: string }) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      {/* Card */}
+      {/* Slide area: no card — headline, caption and phone sit directly on the page. Tap anywhere to advance. */}
       <div
         role="button"
         tabIndex={0}
@@ -200,7 +200,7 @@ export function HeroCarousel({ className = "" }: { className?: string }) {
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (startX.current = null)}
-        className="relative h-[560px] w-full cursor-pointer overflow-hidden rounded-[28px] border border-rule bg-paper2 touch-pan-y sm:h-[600px]"
+        className="relative h-[700px] w-full cursor-pointer touch-pan-y sm:h-[790px]"
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
         <div aria-live="polite" className="absolute inset-0">
@@ -217,7 +217,7 @@ export function HeroCarousel({ className = "" }: { className?: string }) {
               >
                 {/* Headline block: crossfade + 8px rise */}
                 <div
-                  className="absolute left-7 right-7 top-7 transition-[opacity,transform] duration-[350ms] ease-out motion-reduce:transition-none sm:left-8 sm:right-8 sm:top-8"
+                  className="absolute left-0 right-0 top-0 transition-[opacity,transform] duration-[350ms] ease-out motion-reduce:transition-none"
                   style={{
                     opacity: isActive ? 1 : 0,
                     transform: isActive ? "translateY(0)" : "translateY(8px)",
@@ -225,22 +225,22 @@ export function HeroCarousel({ className = "" }: { className?: string }) {
                 >
                   <div className="flex items-center justify-between">
                     <p className="eyebrow">{s.eyebrow}</p>
-                    <span className="text-brass">{s.glyph}</span>
+                    <span className="text-ink-muted">{s.glyph}</span>
                   </div>
-                  <h2 className="font-display mt-3 text-[28px] text-ink sm:text-[36px]">
+                  <h2 className="font-display mt-3 text-[32px] text-ink sm:text-[42px]">
                     {s.head[0]}
                     <em className="italic text-accent">{s.head[1]}</em>
                     {s.head[2]}
                   </h2>
-                  <p className="mt-3 max-w-[30ch] text-[14px] leading-[1.5] text-ink-soft sm:text-[15px]">
+                  <p className="mt-3 max-w-[32ch] text-[15px] font-medium leading-[1.5] text-ink-soft sm:text-[16px]">
                     {s.caption}
                   </p>
                 </div>
 
-                {/* Phone: 24px horizontal slide + fade, cropped by the card's bottom edge */}
+                {/* Phone: shown in full (no crop), 24px horizontal slide + fade */}
                 <div
-                  className={`absolute top-[232px] transition-[opacity,transform] duration-[350ms] ease-out motion-reduce:transition-none sm:top-[248px] ${
-                    s.centred ? "left-1/2" : "right-4 sm:right-6"
+                  className={`absolute top-[236px] transition-[opacity,transform] duration-[350ms] ease-out motion-reduce:transition-none sm:top-[252px] ${
+                    s.centred ? "left-1/2" : "right-9 sm:right-4"
                   }`}
                   style={{
                     opacity: isActive ? 1 : 0,
@@ -251,8 +251,8 @@ export function HeroCarousel({ className = "" }: { className?: string }) {
                     className={`scale-[0.72] sm:scale-[0.8] ${s.centred ? "origin-top" : "origin-top-right"}`}
                     style={{ rotate: `${s.tilt}deg` }}
                   >
-                    {/* Flat paper shadow sheet, as on the original mock */}
-                    <div className="absolute inset-0 translate-x-[12px] translate-y-[14px] rounded-[44px] border border-rule bg-paper3/60" />
+                    {/* Flat paper "shadow sheet" behind the device — no blur, as on the original mock */}
+                    <div className="absolute inset-0 translate-x-[14px] translate-y-[16px] rounded-[44px] border border-rule bg-paper2" />
                     <Phone className="shadow-none">{s.screen}</Phone>
                   </div>
                 </div>

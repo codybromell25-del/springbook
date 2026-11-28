@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { DM_Serif_Display, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-/* Display — Instrument Serif (SIL OFL). Condensed, high-contrast, true italic. */
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+/* Display — DM Serif Display (SIL OFL). Single weight, visually heavy, true italic. */
+const displaySerif = DM_Serif_Display({
+  variable: "--font-display-serif",
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
@@ -57,15 +57,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4EFE6" },
-    { media: "(prefers-color-scheme: dark)", color: "#161411" },
-  ],
+  /* The site is always light, so one theme colour: paper. */
+  themeColor: "#F4EFE6",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${instrumentSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${displaySerif.variable} ${instrumentSans.variable} h-full antialiased`}>
       <head>
       </head>
       <body className="min-h-full flex flex-col">

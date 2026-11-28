@@ -179,8 +179,7 @@ function UpNext() {
         <span className="font-numeral shrink-0 text-[12px] leading-none text-ink">18:00</span>
       </div>
       <p
-        className="font-serif mt-1 text-[15px] leading-[1.15] tracking-[-0.01em] text-ink"
-        style={{ fontVariationSettings: '"opsz" 36, "SOFT" 20' }}
+        className="font-serif mt-1 text-[15px] leading-[1.15] tracking-[-0.02em] text-ink"
       >
         Reformer 55 <span className="italic text-ink-soft">· Intermediate</span>
       </p>

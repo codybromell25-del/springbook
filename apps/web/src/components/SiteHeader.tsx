@@ -17,7 +17,7 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link href="/#waitlist" className="btn btn-outline btn-sm ml-1">
+          <Link href="/#waitlist" className="btn btn-primary btn-sm ml-1">
             Join the waitlist
           </Link>
         </nav>

@@ -1,11 +1,10 @@
-import { InstrumentSerif_400Regular, InstrumentSerif_400Regular_Italic } from "@expo-google-fonts/instrument-serif";
+import { DMSerifDisplay_400Regular, DMSerifDisplay_400Regular_Italic } from "@expo-google-fonts/dm-serif-display";
 import { InstrumentSans_400Regular, InstrumentSans_500Medium, InstrumentSans_600SemiBold, useFonts } from "@expo-google-fonts/instrument-sans";
-import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
+import { DefaultTheme, ThemeProvider } from "@react-navigation/native";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
-import { useColorScheme } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { Colors } from "@/constants/theme";
@@ -37,16 +36,16 @@ function AuthGate({ fontsReady }: { fontsReady: boolean }) {
 }
 
 export default function RootLayout() {
-  const scheme = useColorScheme();
   const [fontsReady] = useFonts({
-    InstrumentSerif_400Regular,
-    InstrumentSerif_400Regular_Italic,
+    DMSerifDisplay_400Regular,
+    DMSerifDisplay_400Regular_Italic,
     InstrumentSans_400Regular,
     InstrumentSans_500Medium,
     InstrumentSans_600SemiBold,
   });
-  const base = scheme === "dark" ? DarkTheme : DefaultTheme;
-  const c = Colors[scheme === "dark" ? "dark" : "light"];
+  // Paper & ink only, regardless of the system setting.
+  const base = DefaultTheme;
+  const c = Colors.light;
   const theme = {
     ...base,
     colors: { ...base.colors, background: c.background, card: c.background, text: c.text, border: c.border, primary: c.accent },
@@ -55,7 +54,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: c.background }}>
       <ThemeProvider value={theme}>
-        <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+        <StatusBar style="dark" />
         <QueryProvider>
           <AuthProvider>
             <AuthGate fontsReady={fontsReady} />

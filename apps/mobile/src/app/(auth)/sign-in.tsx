@@ -1,7 +1,7 @@
 import * as AppleAuthentication from "expo-apple-authentication";
 import * as Crypto from "expo-crypto";
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet, View, useColorScheme } from "react-native";
+import { KeyboardAvoidingView, Platform, StyleSheet, View } from "react-native";
 
 import { Button, Eyebrow, Input, Rule, Screen, Spacer, Text } from "@/components/ui";
 import { Fonts, Spacing } from "@/constants/theme";
@@ -13,7 +13,6 @@ import { supabase } from "@/lib/supabase";
  * Sign in with Apple is offered on iOS (required by Apple if we add Google later).
  */
 export default function SignIn() {
-  const scheme = useColorScheme();
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [stage, setStage] = useState<"email" | "code">("email");
@@ -121,7 +120,7 @@ export default function SignIn() {
               <Spacer size="lg" />
               <AppleAuthentication.AppleAuthenticationButton
                 buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-                buttonStyle={scheme === "dark" ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+                buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
                 cornerRadius={4}
                 style={{ height: 50 }}
                 onPress={apple}

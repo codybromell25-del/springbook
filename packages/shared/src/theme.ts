@@ -1,7 +1,7 @@
 /**
  * Spring Notes design tokens — "editorial letterpress".
  * Cream paper, deep ink, a classic serif for headings, small-caps labels,
- * hairline rules, one warm accent. Spring colours stay as the only other colour.
+ * hairline rules. Black and white only (light mode only); spring colours are the only other colour.
  * Used by both the Expo app and the Next.js site so they read as one product.
  */
 export const palette = {
@@ -13,31 +13,18 @@ export const palette = {
     inkSoft: "#5B564D", // secondary text
     inkMuted: "#948C7E", // hints, captions
     rule: "#D6CCB9", // hairlines
-    accent: "#B4533A", // terracotta — primary action, links
-    accentInk: "#F8F3EA", // text on accent
-    brass: "#A67F3C", // secondary accent (numbers, ornaments)
+    accent: "#1C1A17", // black & white only — the accent is ink
+    accentInk: "#F4EFE6", // text on accent
+    brass: "#8A847A", // ornaments — muted grey, no gold
     danger: "#9C2F2F",
-  },
-  dark: {
-    paper: "#161411", // night ink
-    paper2: "#201D18",
-    paper3: "#2A261F",
-    ink: "#F1EAD9",
-    inkSoft: "#B8AF9E",
-    inkMuted: "#7D7566",
-    rule: "#35302A",
-    accent: "#D9775C",
-    accentInk: "#1A1512",
-    brass: "#C9A35E",
-    danger: "#E06B6B",
   },
 } as const;
 
 export type Palette = typeof palette.light;
 
 export const fonts = {
-  /** Headings, numbers, display — Instrument Serif (SIL OFL); Eighties Comeback is the paid upgrade path */
-  display: "Instrument Serif",
+  /** Headings, numbers, display — DM Serif Display (SIL OFL); Eighties Comeback is the paid upgrade path */
+  display: "DM Serif Display",
   /** Body and UI — Instrument Sans */
   sans: "Instrument Sans",
 } as const;

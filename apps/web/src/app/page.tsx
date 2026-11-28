@@ -98,11 +98,11 @@ export default function Home() {
       {/* Hero */}
       <section className="mx-auto grid max-w-[1100px] gap-16 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 lg:pb-28 lg:pt-28">
         <div>
-          <p className="eyebrow eyebrow-brass">For freelance Pilates instructors</p>
+          <p className="eyebrow">For freelance Pilates instructors</p>
           <h1 className="font-display mt-6 text-[2.5rem] sm:text-[3.5rem] lg:text-[4.25rem]">
             The one app a freelance Pilates instructor needs.
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-8 text-ink-soft sm:text-xl sm:leading-9">
+          <p className="mt-7 max-w-xl text-lg leading-8 text-ink sm:text-xl sm:leading-9">
             Plan your classes, prep and review them, and keep track of what you&apos;re owed.
           </p>
           <div id="waitlist" className="mt-10 scroll-mt-28">

@@ -10,7 +10,6 @@ import {
   Text as RNText,
   TextInput,
   View,
-  useColorScheme,
   type PressableProps,
   type StyleProp,
   type TextInputProps,
@@ -24,8 +23,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Colors, Fonts, Radius, Spacing, Type } from "@/constants/theme";
 
 export function useColors() {
-  const scheme = useColorScheme();
-  return Colors[scheme === "dark" ? "dark" : "light"];
+  return Colors.light; // light only
 }
 
 export function Screen({ children, style, padded = true }: PropsWithChildren<{ style?: StyleProp<ViewStyle>; padded?: boolean }>) {
