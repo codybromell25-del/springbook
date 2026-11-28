@@ -3,7 +3,12 @@ export const site = {
   title: "Spring Notes — Pilates class planner & earnings for instructors",
   description:
     "The one app a freelance Pilates instructor needs. Plan your classes, prep and review them, and keep track of what you're owed.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   publisher: "Spring Notes · Ireland",
   // Placeholder tokens — replace once the legal entity and contact address are final.
   legalName: "{{LEGAL_NAME}}",

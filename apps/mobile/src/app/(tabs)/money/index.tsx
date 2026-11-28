@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useMemo } from "react";
-import { ScrollView } from "react-native";
+import { Pressable, ScrollView } from "react-native";
 
 import { Button, Card, EmptyState, Row, Screen, Spacer, Text } from "@/components/ui";
 import { Spacing } from "@/constants/theme";
@@ -55,16 +55,20 @@ export default function MoneyHome() {
         {(studios.data ?? []).map((s) => {
           const e = byStudio.get(s.id);
           return (
-            <Card key={s.id} style={{ marginBottom: Spacing.sm }}>
-              <Row style={{ justifyContent: "space-between" }}>
-                <Text variant="bodyStrong">{s.name}</Text>
-                <Text variant="bodyStrong">{formatMoney(e?.owed ?? 0, s.currency)}</Text>
-              </Row>
-              <Text variant="small" tone="textMuted">
-                {e?.classes ?? 0} classes · {formatMoney(s.pay_rate_cents, s.currency)} per class
-                {e?.paid ? ` · ${formatMoney(e.paid, s.currency)} paid` : ""}
-              </Text>
-            </Card>
+            <Pressable key={s.id} onPress={() => router.push({ pathname: "/(tabs)/money/invoice", params: { studioId: s.id } })}>
+              {({ pressed }) => (
+                <Card style={{ marginBottom: Spacing.sm, opacity: pressed ? 0.7 : 1 }}>
+                  <Row style={{ justifyContent: "space-between" }}>
+                    <Text variant="bodyStrong">{s.name}</Text>
+                    <Text variant="bodyStrong">{formatMoney(e?.owed ?? 0, s.currency)}</Text>
+                  </Row>
+                  <Text variant="small" tone="textMuted">
+                    {e?.classes ?? 0} classes · {formatMoney(s.pay_rate_cents, s.currency)} per class
+                    {e?.paid ? ` · ${formatMoney(e.paid, s.currency)} paid` : ""} · tap to invoice
+                  </Text>
+                </Card>
+              )}
+            </Pressable>
           );
         })}
 

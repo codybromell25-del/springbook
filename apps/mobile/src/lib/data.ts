@@ -318,3 +318,83 @@ export function yearRange(d = new Date()) {
 export function formatMoney(cents: number, currency = "EUR") {
   return new Intl.NumberFormat("en-IE", { style: "currency", currency }).format(cents / 100);
 }
+
+// ---- Invoices ----
+export type Invoice = {
+  id: string;
+  studio_id: string;
+  number: string;
+  period_start: string;
+  period_end: string;
+  issued_at: string;
+  due_at: string | null;
+  total_cents: number;
+  currency: string;
+  status: "draft" | "sent" | "paid" | "void";
+};
+
+export function useInvoices() {
+  return useQuery({
+    queryKey: ["invoices"],
+    queryFn: async () => must(await supabase.from("invoices").select("*").order("issued_at", { ascending: false }).returns<Invoice[]>()),
+  });
+}
+
+/**
+ * Create an invoice for a studio covering the given logs: allocates the next
+ * number from the profile, inserts the invoice, stamps invoice_id on the logs.
+ */
+export function useCreateInvoice() {
+  const qc = useQueryClient();
+  const { session } = useAuth();
+  return useMutation({
+    mutationFn: async ({ studio, logs, periodStart, periodEnd }: { studio: Studio; logs: ClassLog[]; periodStart: Date; periodEnd: Date }) => {
+      const uid = session!.user.id;
+      const profile = must(await supabase.from("profiles").select("invoice_prefix,next_invoice_number").eq("id", uid).single<Pick<Profile, "invoice_prefix" | "next_invoice_number">>());
+      const number = `${profile.invoice_prefix}-${String(profile.next_invoice_number).padStart(4, "0")}`;
+      const total = logs.reduce((s, l) => s + l.pay_cents, 0);
+      const due = new Date(); due.setDate(due.getDate() + 14);
+      const inv = must(
+        await supabase
+          .from("invoices")
+          .insert({
+            owner_id: uid,
+            studio_id: studio.id,
+            number,
+            period_start: periodStart.toISOString().slice(0, 10),
+            period_end: periodEnd.toISOString().slice(0, 10),
+            due_at: due.toISOString().slice(0, 10),
+            total_cents: total,
+            currency: studio.currency,
+            status: "sent",
+          })
+          .select()
+          .single<Invoice>()
+      );
+      await supabase.from("profiles").update({ next_invoice_number: profile.next_invoice_number + 1 }).eq("id", uid);
+      if (logs.length) await supabase.from("class_logs").update({ invoice_id: inv.id }).in("id", logs.map((l) => l.id));
+      return inv;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["invoices"] });
+      qc.invalidateQueries({ queryKey: ["class_logs"] });
+      qc.invalidateQueries({ queryKey: ["profile"] });
+    },
+  });
+}
+
+export function useMarkInvoicePaid() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (inv: Invoice) => {
+      const paid_at = new Date().toISOString();
+      must(await supabase.from("invoices").update({ status: "paid" }).eq("id", inv.id).select());
+      must(await supabase.from("class_logs").update({ paid_at }).eq("invoice_id", inv.id).select());
+      return inv;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["invoices"] });
+      qc.invalidateQueries({ queryKey: ["class_logs"] });
+    },
+  });
+}

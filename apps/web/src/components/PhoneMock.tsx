@@ -11,24 +11,31 @@ const blocks: { title: string; rows: Row[] }[] = [
   {
     title: "Warm-up",
     rows: [
-      { name: "Footwork — toes", minutes: 3, springs: ["red", "red", "blue"] },
-      { name: "Footwork — heels", minutes: 2, springs: ["red", "red", "blue"] },
-      { name: "Running", minutes: 2, springs: ["red", "red", "blue"] },
+      { name: "Footwork — toes", minutes: 5, springs: ["red", "red", "blue"] },
+      { name: "Footwork — heels", minutes: 4, springs: ["red", "red", "blue"] },
+      { name: "Running", minutes: 3, springs: ["red", "red", "blue"] },
     ],
   },
   {
     title: "Centre",
     rows: [
-      { name: "Hundred", minutes: 3, springs: ["red", "blue"], change: true },
-      { name: "Short spine", minutes: 4, springs: ["red", "blue"] },
-      { name: "Feet in straps", minutes: 4, springs: ["red", "blue"] },
+      { name: "Hundred", minutes: 6, springs: ["red", "blue"], change: true },
+      { name: "Short spine", minutes: 7, springs: ["red", "blue"] },
+      { name: "Feet in straps", minutes: 6, springs: ["red", "blue"] },
     ],
   },
   {
     title: "Standing",
     rows: [
-      { name: "Elephant", minutes: 3, springs: ["red", "yellow"], change: true },
-      { name: "Knee stretches", minutes: 4, springs: ["red", "yellow"] },
+      { name: "Elephant", minutes: 5, springs: ["red", "yellow"], change: true },
+      { name: "Knee stretches", minutes: 5, springs: ["red", "yellow"] },
+    ],
+  },
+  {
+    title: "Finish",
+    rows: [
+      { name: "Mermaid", minutes: 5, springs: ["yellow"], change: true },
+      { name: "Roll down", minutes: 3, springs: ["yellow"] },
     ],
   },
 ];
@@ -67,7 +74,7 @@ export function PhoneMock({ className = "" }: { className?: string }) {
       <div className="rounded-[2.4rem] border border-line bg-foreground p-[7px] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.35)] dark:bg-surface">
         <div className="relative overflow-hidden rounded-[2rem] bg-background">
           {/* Notch */}
-          <div className="absolute left-1/2 top-2 h-[22px] w-[90px] -translate-x-1/2 rounded-full bg-foreground" />
+          <div className="absolute left-1/2 top-2 h-[22px] w-[90px] -translate-x-1/2 rounded-full bg-foreground dark:bg-surface" />
 
           <div className="px-5 pb-6 pt-12 text-[12px] leading-tight text-foreground">
             {/* Header */}
