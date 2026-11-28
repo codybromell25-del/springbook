@@ -1,29 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Instrument_Sans } from "next/font/google";
-import localFont from "next/font/local";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-
-/* Headings, numerals and pull quotes — variable, with optical-size and softness axes. */
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
-});
-
-/* Display face — Zaslia (licensed separately; file is git-ignored, see fonts/Zaslia-LICENSE.txt).
-   Falls back to Fraunces if the file is missing. */
-const zaslia = localFont({
-  src: "./fonts/Zaslia.otf",
-  variable: "--font-zaslia",
-  display: "swap",
-  weight: "400",
-  fallback: ["Fraunces", "Georgia", "serif"],
-});
 
 /* Body and UI. */
 const instrumentSans = Instrument_Sans({
@@ -76,7 +56,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${zaslia.variable} ${fraunces.variable} ${instrumentSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${instrumentSans.variable} h-full antialiased`}>
+      <head>
+        {/* Panchang via Fontshare CDN — permitted by the ITF Free Font License; keeps font files out of the public repo. */}
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@300,400,500,600,700&display=swap" />
+      </head>
       <body className="min-h-full flex flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>

@@ -1,4 +1,3 @@
-import { Fraunces_400Regular, Fraunces_400Regular_Italic, Fraunces_600SemiBold } from "@expo-google-fonts/fraunces";
 import { InstrumentSans_400Regular, InstrumentSans_500Medium, InstrumentSans_600SemiBold, useFonts } from "@expo-google-fonts/instrument-sans";
 import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
 import { Stack, useRouter, useSegments } from "expo-router";
@@ -39,10 +38,10 @@ function AuthGate({ fontsReady }: { fontsReady: boolean }) {
 export default function RootLayout() {
   const scheme = useColorScheme();
   const [fontsReady] = useFonts({
-    Zaslia: require("../../assets/fonts/Zaslia.otf"),
-    Fraunces_400Regular,
-    Fraunces_400Regular_Italic,
-    Fraunces_600SemiBold,
+    "Panchang-Light": require("../../assets/fonts/Panchang-Light.otf"),
+    "Panchang-Medium": require("../../assets/fonts/Panchang-Medium.otf"),
+    "Panchang-Semibold": require("../../assets/fonts/Panchang-Semibold.otf"),
+    "Panchang-Bold": require("../../assets/fonts/Panchang-Bold.otf"),
     InstrumentSans_400Regular,
     InstrumentSans_500Medium,
     InstrumentSans_600SemiBold,

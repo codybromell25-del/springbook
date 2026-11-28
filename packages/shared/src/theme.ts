@@ -36,8 +36,8 @@ export const palette = {
 export type Palette = typeof palette.light;
 
 export const fonts = {
-  /** Headings, numbers, display — Fraunces (variable, optical sizes) */
-  serif: "Fraunces",
+  /** Headings, numbers, display — Panchang (ITF Free Font License via Fontshare) */
+  display: "Panchang",
   /** Body and UI — Instrument Sans */
   sans: "Instrument Sans",
 } as const;

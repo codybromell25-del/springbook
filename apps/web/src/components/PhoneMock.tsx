@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type Spring = "yellow" | "blue" | "red" | "green";
 
 const springClass: Record<Spring, string> = {
@@ -134,15 +136,15 @@ function StatusGlyphs() {
 
 /* ---------- Screen sections ---------- */
 
-function Eyebrow({ children, brass = false }: { children: React.ReactNode; brass?: boolean }) {
+function Eyebrow({ children, brass = false }: { children: ReactNode; brass?: boolean }) {
   return (
-    <p className={`eyebrow !text-[9px] !tracking-[0.16em] ${brass ? "eyebrow-brass" : ""}`}>{children}</p>
+    <p className={`eyebrow !text-[9px] !tracking-[0.16em] leading-none ${brass ? "eyebrow-brass" : ""}`}>{children}</p>
   );
 }
 
 function UpNext() {
   return (
-    <div className="rounded-[6px] border border-rule bg-paper2 px-3 pt-2.5 pb-3">
+    <div className="rounded-[6px] border border-rule bg-paper2 px-3 pt-2 pb-2.5">
       <div className="flex items-baseline justify-between gap-2">
         <span className="truncate text-[10.5px] text-ink-soft">Reform Dublin 2</span>
         <span className="font-numeral shrink-0 text-[12px] leading-none text-ink">18:00</span>
@@ -151,9 +153,9 @@ function UpNext() {
         className="font-serif mt-1 text-[15px] leading-[1.15] tracking-[-0.01em] text-ink"
         style={{ fontVariationSettings: '"opsz" 36, "SOFT" 20' }}
       >
-        Reformer 55 <span className="italic text-ink-soft">· Intermediate</span>
+        Reformer 55 <span className="text-ink-soft font-normal">· Intermediate</span>
       </p>
-      <div className="mt-2.5 flex items-center gap-[5px]">
+      <div className="mt-2 flex items-center gap-[5px]">
         {sequence.map((s, i) => (
           <span key={i} className={`h-[7px] w-[7px] rounded-full ${springClass[s]}`} />
         ))}
@@ -163,11 +165,11 @@ function UpNext() {
         <span className="font-numeral text-ink-soft">3</span> spring changes ·{" "}
         <span className="font-numeral text-ink-soft">54</span> min
       </p>
-      <div className="mt-3 flex gap-1.5">
-        <span className="inline-flex h-[24px] items-center rounded-full bg-ink px-3 text-[10.5px] font-medium text-paper">
+      <div className="mt-2.5 flex gap-1.5">
+        <span className="inline-flex h-[22px] items-center rounded-full bg-ink px-3 text-[10.5px] font-medium text-paper">
           Run-through
         </span>
-        <span className="inline-flex h-[24px] items-center rounded-full border border-ink px-3 text-[10.5px] font-medium text-ink">
+        <span className="inline-flex h-[22px] items-center rounded-full border border-ink px-3 text-[10.5px] font-medium text-ink">
           Card
         </span>
       </div>
@@ -192,9 +194,9 @@ function ThisMonth() {
           </p>
         </div>
       </div>
-      <ul className="mt-3 border-t border-rule">
+      <ul className="mt-2.5 border-t border-rule">
         {studios.map((s) => (
-          <li key={s.name} className="flex items-center gap-2 border-b border-rule py-[6px] text-[11px]">
+          <li key={s.name} className="flex items-center gap-2 border-b border-rule py-[5px] text-[11px]">
             <span className="h-[4px] w-[4px] shrink-0 rotate-45 bg-brass" />
             <span className="flex-1 truncate text-ink">{s.name}</span>
             <span className="font-numeral text-[12px] text-ink-soft">{s.amount}</span>
@@ -216,7 +218,7 @@ function Quick() {
       {tiles.map(({ label, Icon }) => (
         <div
           key={label}
-          className="flex aspect-square flex-col items-start justify-between rounded-[4px] border border-rule bg-paper2 p-2.5 text-ink"
+          className="flex aspect-[3/2] flex-col items-start justify-between rounded-[4px] border border-rule bg-paper2 p-2.5 text-ink"
         >
           <Icon size={16} className="text-ink-soft" />
           <span className="text-[10.5px] font-medium leading-tight">{label}</span>
@@ -269,14 +271,14 @@ export function PhoneMock({ className = "" }: { className?: string }) {
 
           {/* Device body */}
           <div
-            className="relative h-[620px] w-[300px] rounded-[44px] p-[9px]"
+            className="relative h-[640px] w-[300px] rounded-[44px] p-[9px]"
             style={{
               backgroundColor: "var(--phone-bezel)",
               boxShadow: "inset 0 0 0 1px var(--phone-bezel-edge)",
             }}
           >
             {/* Screen */}
-            <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[36px] bg-paper px-[17px] pb-[12px] pt-[12px] text-ink">
+            <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[36px] bg-paper px-[17px] pb-[10px] pt-[12px] text-ink">
               {/* Dynamic island */}
               <div
                 className="absolute left-1/2 top-[10px] h-[20px] w-[76px] -translate-x-1/2 rounded-full"
@@ -290,7 +292,7 @@ export function PhoneMock({ className = "" }: { className?: string }) {
               </div>
 
               {/* Greeting */}
-              <div className="mt-7">
+              <div className="mt-5">
                 <Eyebrow brass>Friday 28 November</Eyebrow>
                 <p className="font-display mt-1.5 text-[26px] leading-[1.02] text-ink">
                   Good morning, Catherine
@@ -298,7 +300,7 @@ export function PhoneMock({ className = "" }: { className?: string }) {
               </div>
 
               {/* Up next */}
-              <div className="mt-5">
+              <div className="mt-4">
                 <Eyebrow>Up next</Eyebrow>
                 <div className="mt-2">
                   <UpNext />
@@ -306,7 +308,7 @@ export function PhoneMock({ className = "" }: { className?: string }) {
               </div>
 
               {/* This month */}
-              <div className="mt-5 border-t border-rule pt-4">
+              <div className="mt-4 border-t border-rule pt-3">
                 <Eyebrow>This month</Eyebrow>
                 <div className="mt-2.5">
                   <ThisMonth />

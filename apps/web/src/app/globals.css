@@ -68,8 +68,8 @@
   --color-spring-red: var(--spring-red);
   --color-spring-green: var(--spring-green);
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-display: var(--font-zaslia), var(--font-fraunces), Georgia, serif;
+  --font-display: "Panchang", "Instrument Sans", system-ui, sans-serif;
+  --font-serif: var(--font-display);
 }
 
 html {
@@ -127,29 +127,28 @@ body::before {
 
 /* ---------- Typography utilities ---------- */
 
-/* Display serif: Fraunces at its largest optical size, slightly softened. */
+/* Display: Panchang semibold. */
 .font-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 
-/* Headings and sub-headings: Fraunces at text optical size. */
+/* Headings and sub-headings: Panchang medium. */
 .font-heading {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.005em;
+  font-weight: 500;
+  letter-spacing: -0.005em;
   line-height: 1.2;
   text-wrap: balance;
 }
 
 /* Numerals, prices, counters. */
 .font-numeral {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-variation-settings: "opsz" 96, "SOFT" 10, "WONK" 0;
+  font-family: var(--font-display);
+  font-weight: 600;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "lnum", "tnum";
   letter-spacing: -0.02em;
@@ -316,7 +315,6 @@ body::before {
 .prose-legal h3 {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-variation-settings: "opsz" 24, "SOFT" 10;
   font-size: 1.25rem;
   line-height: 1.3;
   letter-spacing: -0.01em;

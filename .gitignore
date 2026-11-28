@@ -46,6 +46,6 @@ npm-debug.log*
 coverage/
 *.tsbuildinfo
 
-# Licensed fonts — not redistributable; keep out of the public repo
-apps/mobile/assets/fonts/Zaslia.otf
-apps/web/src/app/fonts/Zaslia.otf
+# Licensed fonts — ITF FFL forbids public redistribution; keep out of the public repo (fine once repo is private)
+apps/mobile/assets/fonts/*.otf
+apps/mobile/assets/fonts/*.ttf

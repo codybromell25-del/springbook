@@ -316,7 +316,13 @@ export function yearRange(d = new Date()) {
 }
 
 export function formatMoney(cents: number, currency = "EUR") {
-  return new Intl.NumberFormat("en-IE", { style: "currency", currency }).format(cents / 100);
+  const whole = cents % 100 === 0;
+  return new Intl.NumberFormat("en-IE", {
+    style: "currency",
+    currency,
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: whole ? 0 : 2,
+  }).format(cents / 100);
 }
 
 // ---- Invoices ----
