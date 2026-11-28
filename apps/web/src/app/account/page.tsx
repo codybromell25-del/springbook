@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { StoreBadges } from "@/components/StoreBadges";
+import { OpenAppButton } from "@/components/OpenAppButton";
 import { formatDate } from "@/lib/format";
 import { signOut } from "./actions";
 
@@ -59,11 +60,11 @@ async function AccountBody() {
           <PlanText profile={profile} />
         </Card>
 
-        <Card eyebrow="Get the app">
-          <p className="text-ink">
-            Sign in with the same email in the app — no password needed.
-          </p>
-          <StoreBadges className="mt-4" />
+        <Card eyebrow="Open Spring Notes">
+          <p className="text-ink">Plan, teach, library and money — everything the app does, right here in the browser.</p>
+          <OpenAppButton className="mt-4" />
+          <p className="mt-6 text-sm text-ink-soft">Prefer your phone? Sign in with the same email in the app.</p>
+          <StoreBadges className="mt-3" />
         </Card>
       </div>
 

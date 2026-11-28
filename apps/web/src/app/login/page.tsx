@@ -22,7 +22,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
 
       <div className="mt-10">
         {configured ? (
-          <Suspense fallback={<LoginForm next="/account" />}>
+          <Suspense fallback={<LoginForm next="/app" />}>
             <LoginFormWithNext searchParams={searchParams} />
           </Suspense>
         ) : (

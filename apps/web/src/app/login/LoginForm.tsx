@@ -19,7 +19,17 @@ export function LoginForm({ next, initialError = null }: { next: string; initial
   const [error, setError] = useState<string | null>(initialError);
   const [pending, setPending] = useState(false);
 
-  function finish() {
+  async function finish() {
+    if (next.startsWith("/app")) {
+      const supabase = getBrowserSupabase();
+      const { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
+      const s = data.session;
+      if (s) {
+        const hash = `#access_token=${encodeURIComponent(s.access_token)}&refresh_token=${encodeURIComponent(s.refresh_token)}&expires_in=${s.expires_in}&token_type=bearer&type=handoff`;
+        window.location.assign(`/app${hash}`);
+        return;
+      }
+    }
     router.replace(next);
     router.refresh();
   }
