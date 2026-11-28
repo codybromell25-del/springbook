@@ -46,3 +46,6 @@ npm-debug.log*
 coverage/
 *.tsbuildinfo
 
+
+# local test credentials
+docs/*.local.md

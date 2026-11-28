@@ -15,7 +15,8 @@ import { supabase } from "@/lib/supabase";
 export default function SignIn() {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
-  const [stage, setStage] = useState<"email" | "code">("email");
+  const [stage, setStage] = useState<"email" | "code" | "password">("email");
+  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -32,6 +33,14 @@ export default function SignIn() {
     setBusy(true);
     setError(null);
     const { error } = await supabase.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code.trim(), type: "email" });
+    setBusy(false);
+    if (error) setError(error.message);
+  }
+
+  async function signInWithPassword() {
+    setBusy(true);
+    setError(null);
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
     setBusy(false);
     if (error) setError(error.message);
   }
@@ -91,6 +100,27 @@ export default function SignIn() {
               <Text variant="small" tone="textMuted" style={{ textAlign: "center" }}>
                 We&apos;ll email you a 6-digit code. No password needed.
               </Text>
+              <Button title="Use a password instead" kind="ghost" onPress={() => setStage("password")} disabled={!email.includes("@")} />
+            </>
+          ) : stage === "password" ? (
+            <>
+              <Eyebrow>Password for {email.trim()}</Eyebrow>
+              <Spacer size="xs" />
+              <Input
+                placeholder="Password"
+                secureTextEntry
+                textContentType="password"
+                autoComplete="current-password"
+                value={password}
+                onChangeText={setPassword}
+                onSubmitEditing={signInWithPassword}
+                returnKeyType="go"
+                autoFocus
+              />
+              <Spacer size="sm" />
+              <Button title="Sign in" onPress={signInWithPassword} loading={busy} disabled={password.length < 6} />
+              <Spacer size="xs" />
+              <Button title="Email me a code instead" kind="ghost" onPress={() => setStage("email")} />
             </>
           ) : (
             <>
