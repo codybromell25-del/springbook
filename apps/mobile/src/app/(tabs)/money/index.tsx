@@ -1,8 +1,8 @@
 import { useRouter } from "expo-router";
 import { useMemo } from "react";
-import { Pressable, ScrollView } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 
-import { Button, Card, EmptyState, Row, Screen, Spacer, Text } from "@/components/ui";
+import { Button, Card, EmptyState, Eyebrow, Row, Rule, Screen, Spacer, Text } from "@/components/ui";
 import { Spacing } from "@/constants/theme";
 import { formatMoney, monthRange, useClassLogs, useStudios, yearRange } from "@/lib/data";
 
@@ -45,12 +45,15 @@ export default function MoneyHome() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: Spacing.xxl }}>
-        <Row style={{ justifyContent: "space-between", paddingVertical: Spacing.md }}>
-          <Text variant="title">Money</Text>
-          <Button title="Studios" kind="secondary" onPress={() => router.push("/(tabs)/money/studios")} style={{ minHeight: 44 }} />
+        <Row style={{ justifyContent: "space-between", alignItems: "flex-end", paddingTop: Spacing.sm, paddingBottom: Spacing.md }}>
+          <View>
+            <Eyebrow>{monthName}</Eyebrow>
+            <Text variant="title">Money</Text>
+          </View>
+          <Button title="Studios" kind="secondary" onPress={() => router.push("/(tabs)/money/studios")} style={{ minHeight: 40 }} />
         </Row>
 
-        <Text variant="small" tone="textSecondary">{monthName} — who owes you</Text>
+        <Eyebrow>Who owes you</Eyebrow>
         <Spacer size="sm" />
         {(studios.data ?? []).map((s) => {
           const e = byStudio.get(s.id);
@@ -59,8 +62,8 @@ export default function MoneyHome() {
               {({ pressed }) => (
                 <Card style={{ marginBottom: Spacing.sm, opacity: pressed ? 0.7 : 1 }}>
                   <Row style={{ justifyContent: "space-between" }}>
-                    <Text variant="bodyStrong">{s.name}</Text>
-                    <Text variant="bodyStrong">{formatMoney(e?.owed ?? 0, s.currency)}</Text>
+                    <Text variant="heading">{s.name}</Text>
+                    <Text variant="numeral" style={{ fontSize: 22, lineHeight: 26 }}>{formatMoney(e?.owed ?? 0, s.currency)}</Text>
                   </Row>
                   <Text variant="small" tone="textMuted">
                     {e?.classes ?? 0} classes · {formatMoney(s.pay_rate_cents, s.currency)} per class
@@ -73,11 +76,13 @@ export default function MoneyHome() {
         })}
 
         <Spacer size="lg" />
-        <Card>
-          <Text variant="small" tone="textSecondary">{new Date().getFullYear()} so far</Text>
-          <Text variant="title">{formatMoney(yearTotal)}</Text>
+        <Rule ornament />
+        <View style={{ alignItems: "center", paddingVertical: Spacing.lg }}>
+          <Eyebrow>{new Date().getFullYear()} so far</Eyebrow>
+          <Text variant="display" style={{ marginTop: 4 }}>{formatMoney(yearTotal)}</Text>
           <Text variant="small" tone="textMuted">Running total for your tax return</Text>
-        </Card>
+        </View>
+        <Rule ornament />
       </ScrollView>
     </Screen>
   );

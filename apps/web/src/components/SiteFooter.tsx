@@ -1,32 +1,35 @@
 import Link from "next/link";
-import { footerLinks, site } from "@/lib/site";
+import { footerLinks } from "@/lib/site";
 import { Logo } from "./Logo";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-5xl flex-col gap-8 px-5 py-12 sm:flex-row sm:items-start sm:justify-between sm:px-8">
-        <div className="space-y-3">
-          <Logo className="text-[15px]" />
-          <p className="max-w-xs text-sm leading-6 text-muted">
-            Class planning, spring settings and earnings for freelance Pilates
-            instructors.
-          </p>
+    <footer className="mx-auto max-w-[1100px] px-5 sm:px-8">
+      <div className="rule-double pt-12 pb-14 text-center sm:pt-14 sm:pb-16">
+        <div className="flex justify-center">
+          <Logo />
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-ink-soft">
+          Class planning, spring settings and earnings for freelance Pilates instructors.
+        </p>
+        <nav
+          aria-label="Footer"
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3"
+        >
           {footerLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-muted transition-colors hover:text-foreground"
+              className="eyebrow transition-colors hover:text-ink"
             >
               {item.label}
             </Link>
           ))}
         </nav>
-      </div>
-      <div className="mx-auto max-w-5xl px-5 pb-10 sm:px-8">
-        <p className="text-xs text-muted">{site.publisher}</p>
+        <p className="eyebrow eyebrow-brass mt-10">
+          Spring Notes <span aria-hidden="true">·</span> Ireland <span aria-hidden="true">·</span>{" "}
+          <span className="font-serif text-[0.8125rem] tracking-[0.1em]">MMXXVI</span>
+        </p>
       </div>
     </footer>
   );

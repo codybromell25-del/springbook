@@ -18,20 +18,12 @@ export function StoreBadges({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
       {appStoreUrl && (
-        <a
-          href={appStoreUrl}
-          rel="noopener noreferrer"
-          className="inline-flex h-12 items-center rounded-lg border border-foreground px-5 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
-        >
+        <a href={appStoreUrl} rel="noopener noreferrer" className="btn btn-outline">
           Download on the App Store
         </a>
       )}
       {playStoreUrl && (
-        <a
-          href={playStoreUrl}
-          rel="noopener noreferrer"
-          className="inline-flex h-12 items-center rounded-lg border border-foreground px-5 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
-        >
+        <a href={playStoreUrl} rel="noopener noreferrer" className="btn btn-outline">
           Get it on Google Play
         </a>
       )}

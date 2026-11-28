@@ -8,9 +8,10 @@ export const metadata: Metadata = {
 // Placeholder. Auth (role = 'admin' via Supabase JWT claim) will be wired later.
 export default function AdminPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 py-24 sm:px-8">
-      <h1 className="text-2xl font-semibold tracking-tight">Admin — coming soon</h1>
-      <p className="mt-3 text-muted">This area is not yet available.</p>
+    <section className="mx-auto max-w-[1100px] px-5 py-24 sm:px-8">
+      <p className="eyebrow eyebrow-brass">Admin</p>
+      <h1 className="font-heading mt-4 text-3xl">Coming soon</h1>
+      <p className="mt-3 text-ink-soft">This area is not yet available.</p>
     </section>
   );
 }

@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet } from "react-native";
 
-import { Button, Input, Row, Screen, Spacer, Text, useColors } from "@/components/ui";
+import { Button, Input, Row, Screen, Spacer, Text, useColors, Eyebrow } from "@/components/ui";
 import { Radius, Spacing } from "@/constants/theme";
 import { formatMoney, useClass, useLogClass, useStudios } from "@/lib/data";
 
@@ -51,7 +51,7 @@ export default function LogClass() {
         <Text tone="textSecondary">{cls.data?.title}</Text>
         <Spacer size="lg" />
 
-        <Text variant="small" tone="textSecondary">Studio</Text>
+        <Eyebrow>Studio</Eyebrow>
         <Spacer size="xs" />
         {studios.data?.length ? (
           <Row style={{ flexWrap: "wrap" }}>
@@ -71,17 +71,17 @@ export default function LogClass() {
         )}
         <Spacer />
 
-        <Text variant="small" tone="textSecondary">How many people? (optional)</Text>
+        <Eyebrow>How many people? (optional)</Eyebrow>
         <Spacer size="xs" />
         <Input keyboardType="number-pad" value={headcount} onChangeText={setHeadcount} placeholder="8" />
         <Spacer />
 
-        <Text variant="small" tone="textSecondary">What worked</Text>
+        <Eyebrow>What worked</Eyebrow>
         <Spacer size="xs" />
         <Input multiline value={worked} onChangeText={setWorked} placeholder="Flow felt good, footwork to hundred was smooth" style={{ minHeight: 72, paddingTop: Spacing.sm }} />
         <Spacer />
 
-        <Text variant="small" tone="textSecondary">Next time</Text>
+        <Eyebrow>Next time</Eyebrow>
         <Spacer size="xs" />
         <Input multiline value={nextTime} onChangeText={setNextTime} placeholder="Swap Elephant for Knee Stretches; Sarah needs a lighter spring on footwork" style={{ minHeight: 72, paddingTop: Spacing.sm }} />
         <Spacer size="xl" />

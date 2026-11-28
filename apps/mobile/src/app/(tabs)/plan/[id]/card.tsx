@@ -5,7 +5,7 @@ import * as Sharing from "expo-sharing";
 import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
-import { Button, Row, Screen, Spacer, Text, useColors } from "@/components/ui";
+import { Button, Row, Screen, Spacer, Text, useColors, Eyebrow } from "@/components/ui";
 import { Spacing } from "@/constants/theme";
 import { useClass, useClassItems, useStudios, type ClassItem, type ClassPlan } from "@/lib/data";
 
@@ -100,7 +100,7 @@ export default function ClassCard() {
             <Text variant="small" tone="textMuted" style={{ width: 20 }}>{idx + 1}</Text>
             <View style={{ flex: 1 }}>
               <Text variant="bodyStrong">{i.name}</Text>
-              {i.cues[0] ? <Text variant="small" tone="textSecondary">{i.cues.filter(Boolean).slice(0, 2).join(" · ")}</Text> : null}
+              {i.cues[0] ? <Eyebrow>{i.cues.filter(Boolean).slice(0, 2).join(" · ")}</Eyebrow> : null}
             </View>
             <Text variant="small" tone="textSecondary" style={{ width: 110 }}>{i.springs ? springSettingLabel(i.springs) : ""}</Text>
             <Text variant="small" tone="textMuted">{Math.round(i.duration_sec / 60)}′</Text>

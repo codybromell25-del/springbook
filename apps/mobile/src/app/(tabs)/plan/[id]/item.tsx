@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet } from "react-native";
 
 import { SpringDots } from "@/components/spring-dots";
-import { Button, Input, Row, Screen, Spacer, Text, useColors } from "@/components/ui";
+import { Button, Input, Row, Screen, Spacer, Text, useColors, Eyebrow } from "@/components/ui";
 import { Radius, Spacing } from "@/constants/theme";
 import { useClass, useClassItems, useDeleteClassItem, useStudios, useUpdateClassItem, type ClassItem, type SpringSetting } from "@/lib/data";
 
@@ -103,7 +103,7 @@ function EditItemForm({
         <Input value={draft.name} onChangeText={(name) => setDraft({ ...draft, name })} style={{ fontSize: 20, fontWeight: "600" }} />
         <Spacer />
 
-        <Text variant="small" tone="textSecondary">Time</Text>
+        <Eyebrow>Time</Eyebrow>
         <Spacer size="xs" />
         <Row>
           {[1, 2, 3, 4, 5].map((m) => {
@@ -120,7 +120,7 @@ function EditItemForm({
         {cls.data?.apparatus === "reformer" ? (
           <>
             <Row style={{ justifyContent: "space-between" }}>
-              <Text variant="small" tone="textSecondary">Springs</Text>
+              <Eyebrow>Springs</Eyebrow>
               <SpringDots springs={springs} brand={brand} size={14} />
             </Row>
             <Spacer size="xs" />
@@ -142,7 +142,7 @@ function EditItemForm({
           </>
         ) : null}
 
-        <Text variant="small" tone="textSecondary">Block</Text>
+        <Eyebrow>Block</Eyebrow>
         <Spacer size="xs" />
         <Row style={{ flexWrap: "wrap" }}>
           {BLOCKS.map((b) => {
@@ -156,7 +156,7 @@ function EditItemForm({
         </Row>
         <Spacer />
 
-        <Text variant="small" tone="textSecondary">Cues (one per line)</Text>
+        <Eyebrow>Cues (one per line)</Eyebrow>
         <Spacer size="xs" />
         <Input
           multiline
@@ -166,7 +166,7 @@ function EditItemForm({
         />
         <Spacer />
 
-        <Text variant="small" tone="textSecondary">Note for this class</Text>
+        <Eyebrow>Note for this class</Eyebrow>
         <Spacer size="xs" />
         <Input multiline value={draft.note ?? ""} onChangeText={(note) => setDraft({ ...draft, note })} style={{ minHeight: 72, paddingTop: Spacing.sm }} />
         <Spacer size="xl" />

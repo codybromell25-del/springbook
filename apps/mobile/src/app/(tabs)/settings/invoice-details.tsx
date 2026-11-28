@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Switch } from "react-native";
 
-import { Button, Input, Row, Screen, Spacer, Text, useColors } from "@/components/ui";
+import { Button, Input, Row, Screen, Spacer, Text, useColors, Eyebrow } from "@/components/ui";
 import { Spacing } from "@/constants/theme";
 import { useProfile, useUpdateProfile, type Profile } from "@/lib/data";
 
@@ -74,7 +74,7 @@ function Field({
 }: { label: string; value: string | null; onChange: (v: string) => void; multiline?: boolean; placeholder?: string; autoCapitalize?: "none" | "characters" | "words" | "sentences" }) {
   return (
     <>
-      <Text variant="small" tone="textSecondary">{label}</Text>
+      <Eyebrow>{label}</Eyebrow>
       <Spacer size="xs" />
       <Input value={value ?? ""} onChangeText={onChange} multiline={multiline} {...rest} style={multiline ? { minHeight: 72, paddingTop: Spacing.sm } : undefined} />
       <Spacer />

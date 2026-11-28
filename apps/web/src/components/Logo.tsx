@@ -1,30 +1,29 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 
+/** Wordmark: Fraunces italic, set like a printed masthead. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-2 font-semibold tracking-tight ${className}`}
+      className={`inline-flex items-baseline gap-2 text-ink ${className}`}
       aria-label={`${site.name} home`}
     >
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 22 22"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <rect x="1" y="1" width="20" height="20" rx="6" className="fill-foreground" />
+      <svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true" className="shrink-0 self-center">
         <path
-          d="M6.5 7.5c2-1.5 7-1.5 9 0M6.5 11c2-1.5 7-1.5 9 0M6.5 14.5c2-1.5 7-1.5 9 0"
-          className="stroke-background"
-          strokeWidth="1.6"
+          d="M4 7c2.5-2 11.5-2 14 0M4 11c2.5-2 11.5-2 14 0M4 15c2.5-2 11.5-2 14 0"
+          className="stroke-brass"
+          strokeWidth="1.4"
           strokeLinecap="round"
           fill="none"
         />
       </svg>
-      <span>{site.name}</span>
+      <span
+        className="font-serif italic text-[1.25rem] leading-none tracking-[-0.01em]"
+        style={{ fontVariationSettings: '"opsz" 36, "SOFT" 40' }}
+      >
+        {site.name}
+      </span>
     </Link>
   );
 }

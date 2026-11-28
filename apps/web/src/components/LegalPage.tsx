@@ -13,11 +13,15 @@ export function LegalPage({
   updated?: string;
 }) {
   return (
-    <article className="mx-auto max-w-2xl px-5 py-16 sm:px-8 sm:py-20">
-      <header className="border-b border-line pb-8">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-        {intro && <p className="mt-4 leading-7 text-muted">{intro}</p>}
-        <p className="mt-4 text-sm text-muted">Last updated: {updated}</p>
+    <article className="mx-auto max-w-[1100px] px-5 pb-24 pt-16 sm:px-8 sm:pt-24">
+      <header className="max-w-[68ch] border-b border-rule pb-10">
+        <p className="eyebrow eyebrow-brass">Spring Notes · {updated}</p>
+        <h1 className="font-display mt-5 text-[2.5rem] sm:text-[3.5rem]">{title}</h1>
+        {intro && (
+          <p className="font-heading mt-6 text-xl leading-[1.45] text-ink-soft sm:text-[1.375rem]">
+            {intro}
+          </p>
+        )}
       </header>
       <div className="prose-legal pt-2">{children}</div>
     </article>

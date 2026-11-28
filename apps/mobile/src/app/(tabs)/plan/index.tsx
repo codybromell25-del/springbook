@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { FlatList, Pressable, StyleSheet, View } from "react-native";
 
-import { Button, Card, EmptyState, Row, Screen, Spacer, Text, useColors } from "@/components/ui";
+import { Button, Card, EmptyState, Row, Screen, Spacer, Text, useColors, Eyebrow } from "@/components/ui";
 import { Spacing } from "@/constants/theme";
 import { useClasses, useStudios, type ClassPlan } from "@/lib/data";
 
@@ -18,9 +18,12 @@ export default function PlanHome() {
 
   return (
     <Screen>
-      <Row style={{ justifyContent: "space-between", paddingVertical: Spacing.md }}>
-        <Text variant="title">Classes</Text>
-        <Button title="New class" onPress={() => router.push("/(tabs)/plan/new")} style={{ minHeight: 44 }} />
+      <Row style={{ justifyContent: "space-between", alignItems: "flex-end", paddingTop: Spacing.sm, paddingBottom: Spacing.md }}>
+        <View>
+          <Eyebrow>Plan</Eyebrow>
+          <Text variant="title">Classes</Text>
+        </View>
+        <Button title="New class" onPress={() => router.push("/(tabs)/plan/new")} style={{ minHeight: 40 }} />
       </Row>
 
       {classes.data?.length === 0 ? (
@@ -40,7 +43,7 @@ export default function PlanHome() {
             <Pressable onPress={() => router.push({ pathname: "/(tabs)/plan/[id]", params: { id: item.id } })}>
               {({ pressed }) => (
                 <Card style={{ opacity: pressed ? 0.7 : 1 }}>
-                  <Text variant="bodyStrong">{item.title}</Text>
+                  <Text variant="heading">{item.title}</Text>
                   <Spacer size="xs" />
                   <Row>
                     <Text variant="small" tone="textSecondary">

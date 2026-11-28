@@ -4,23 +4,20 @@ import { Logo } from "./Logo";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5 sm:px-8">
-        <Logo className="text-[15px]" />
-        <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
+    <header className="sticky top-0 z-20 border-b border-rule bg-paper/95 supports-[backdrop-filter]:bg-paper/85 supports-[backdrop-filter]:backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-[1100px] items-center justify-between px-5 sm:px-8">
+        <Logo />
+        <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-6">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="hidden rounded-md px-3 py-1.5 text-sm text-muted transition-colors hover:text-foreground sm:inline-block"
+              className="eyebrow hidden py-1.5 transition-colors hover:text-ink sm:inline-block"
             >
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/#waitlist"
-            className="ml-1 rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
-          >
+          <Link href="/#waitlist" className="btn btn-outline btn-sm ml-1">
             Join the waitlist
           </Link>
         </nav>

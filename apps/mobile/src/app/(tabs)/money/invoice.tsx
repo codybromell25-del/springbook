@@ -4,7 +4,7 @@ import * as Sharing from "expo-sharing";
 import { useMemo, useState } from "react";
 import { ScrollView } from "react-native";
 
-import { Button, Card, Row, Screen, Spacer, Text } from "@/components/ui";
+import { Button, Card, Row, Screen, Spacer, Text, Eyebrow } from "@/components/ui";
 import { Spacing } from "@/constants/theme";
 import { formatMoney, monthRange, useClassLogs, useCreateInvoice, useInvoices, useMarkInvoicePaid, useProfile, useStudios, type Invoice } from "@/lib/data";
 import { invoiceHtml } from "@/lib/invoice-html";
@@ -94,7 +94,7 @@ export default function InvoiceScreen() {
 
         {past.length ? (
           <>
-            <Text variant="small" tone="textSecondary">Past invoices</Text>
+            <Eyebrow>Past invoices</Eyebrow>
             <Spacer size="sm" />
             {past.map((inv) => (
               <Card key={inv.id} style={{ marginBottom: Spacing.sm }}>

@@ -1,14 +1,15 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
-import type { ColorValue } from "react-native";
+import { StyleSheet, type ColorValue } from "react-native";
 
 import { useColors } from "@/components/ui";
+import { Fonts } from "@/constants/theme";
 
 type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
 function icon(name: IoniconName) {
   function TabIcon({ color, size }: { color: ColorValue; size: number }) {
-    return <Ionicons name={name} color={color as string} size={size} />;
+    return <Ionicons name={name} color={color as string} size={size - 2} />;
   }
   return TabIcon;
 }
@@ -19,15 +20,16 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: c.text,
+        tabBarActiveTintColor: c.accent,
         tabBarInactiveTintColor: c.textMuted,
-        tabBarStyle: { backgroundColor: c.background, borderTopColor: c.border },
+        tabBarStyle: { backgroundColor: c.background, borderTopColor: c.border, borderTopWidth: StyleSheet.hairlineWidth },
+        tabBarLabelStyle: { fontFamily: Fonts.sansMedium, fontSize: 11, letterSpacing: 0.6, textTransform: "uppercase" },
       }}
     >
       <Tabs.Screen name="plan" options={{ title: "Plan", tabBarIcon: icon("list-outline") }} />
-      <Tabs.Screen name="library" options={{ title: "Library", tabBarIcon: icon("library-outline") }} />
-      <Tabs.Screen name="money" options={{ title: "Money", tabBarIcon: icon("wallet-outline") }} />
-      <Tabs.Screen name="settings" options={{ title: "You", tabBarIcon: icon("person-circle-outline") }} />
+      <Tabs.Screen name="library" options={{ title: "Library", tabBarIcon: icon("book-outline") }} />
+      <Tabs.Screen name="money" options={{ title: "Money", tabBarIcon: icon("receipt-outline") }} />
+      <Tabs.Screen name="settings" options={{ title: "You", tabBarIcon: icon("person-outline") }} />
     </Tabs>
   );
 }

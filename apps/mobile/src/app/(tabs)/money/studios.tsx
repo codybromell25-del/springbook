@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { FlatList, Pressable, ScrollView, StyleSheet } from "react-native";
 
-import { Button, Card, Input, Row, Screen, Spacer, Text, useColors } from "@/components/ui";
+import { Button, Card, Input, Row, Screen, Spacer, Text, useColors, Eyebrow } from "@/components/ui";
 import { Radius, Spacing } from "@/constants/theme";
 import { formatMoney, useStudios, useUpsertStudio, type Studio } from "@/lib/data";
 
@@ -34,11 +34,11 @@ export default function Studios() {
             <Text variant="title">{editing.id ? "Edit studio" : "New studio"}</Text>
             <Button title="Cancel" kind="ghost" onPress={() => setEditing(null)} style={{ minHeight: 44 }} />
           </Row>
-          <Text variant="small" tone="textSecondary">Studio name</Text>
+          <Eyebrow>Studio name</Eyebrow>
           <Spacer size="xs" />
           <Input placeholder="e.g. Reform Dublin 2" value={editing.name ?? ""} onChangeText={(name) => setEditing({ ...editing, name })} autoFocus />
           <Spacer />
-          <Text variant="small" tone="textSecondary">Pay per class (€)</Text>
+          <Eyebrow>Pay per class (€)</Eyebrow>
           <Spacer size="xs" />
           <Input
             placeholder="40"
@@ -47,7 +47,7 @@ export default function Studios() {
             onChangeText={(v) => setEditing({ ...editing, pay_rate_cents: Math.round(parseFloat(v.replace(",", ".") || "0") * 100) })}
           />
           <Spacer />
-          <Text variant="small" tone="textSecondary">Reformer brand (sets spring colours)</Text>
+          <Eyebrow>Reformer brand (sets spring colours)</Eyebrow>
           <Spacer size="xs" />
           <Row style={{ flexWrap: "wrap" }}>
             {BRANDS.map((b) => {

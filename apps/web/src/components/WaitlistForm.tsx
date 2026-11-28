@@ -14,22 +14,22 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
     return (
       <div
         role="status"
-        className="rounded-xl border border-line bg-surface px-5 py-4 text-sm leading-6"
+        className="rounded-[4px] border border-rule bg-paper2 px-5 py-4 text-sm leading-6"
       >
         {state.status === "success" ? (
           <>
-            <p className="font-medium">You&apos;re on the list.</p>
-            <p className="text-muted">
-              We&apos;ll email <span className="text-foreground">{state.email}</span>{" "}
-              when the first instructor builds open in January.
+            <p className="font-heading text-lg text-ink">You&apos;re on the list.</p>
+            <p className="mt-1 text-ink-soft">
+              We&apos;ll email <span className="text-ink">{state.email}</span> when the
+              first instructor builds open in January.
             </p>
           </>
         ) : (
           <>
-            <p className="font-medium">You&apos;re already on the list.</p>
-            <p className="text-muted">
-              <span className="text-foreground">{state.email}</span> is signed up —
-              nothing more to do.
+            <p className="font-heading text-lg text-ink">You&apos;re already on the list.</p>
+            <p className="mt-1 text-ink-soft">
+              <span className="text-ink">{state.email}</span> is signed up — nothing more
+              to do.
             </p>
           </>
         )}
@@ -42,9 +42,7 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
       <label htmlFor={`${id}-email`} className="sr-only">
         Email address
       </label>
-      <div
-        className={`flex w-full flex-col gap-2 sm:flex-row ${compact ? "" : "sm:max-w-md"}`}
-      >
+      <div className={`flex w-full flex-col gap-2 sm:flex-row ${compact ? "" : "sm:max-w-md"}`}>
         <input
           id={`${id}-email`}
           name="email"
@@ -55,7 +53,7 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
           placeholder="you@example.com"
           aria-invalid={state.status === "error" || undefined}
           aria-describedby={state.status === "error" ? `${id}-error` : undefined}
-          className="h-12 flex-1 rounded-full border border-line bg-background px-5 text-[15px] outline-none transition-colors placeholder:text-muted focus:border-foreground"
+          className="input flex-1"
         />
         {/* Honeypot: hidden from people, visible to bots. */}
         <input
@@ -66,18 +64,14 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
           aria-hidden="true"
           className="hidden"
         />
-        <button
-          type="submit"
-          disabled={pending}
-          className="h-12 shrink-0 rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition-opacity hover:opacity-85 disabled:opacity-60"
-        >
+        <button type="submit" disabled={pending} className="btn btn-accent shrink-0">
           {pending ? "Joining…" : "Join the waitlist"}
         </button>
       </div>
       <p
         id={state.status === "error" ? `${id}-error` : undefined}
         role={state.status === "error" ? "alert" : undefined}
-        className={`mt-3 text-sm ${state.status === "error" ? "text-foreground" : "text-muted"}`}
+        className={`mt-3 text-sm ${state.status === "error" ? "text-danger" : "text-ink-muted"}`}
       >
         {state.status === "error"
           ? state.message

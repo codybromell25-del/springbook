@@ -1,39 +1,69 @@
 @import "tailwindcss";
 
+/*
+ * Spring Notes — "editorial letterpress".
+ * Tokens mirror packages/shared/src/theme.ts so the site and the app read as one product.
+ * Light = paper palette; dark = night-ink palette.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --muted: #6b6b6b;
-  --line: #e6e6e6;
-  --surface: #f6f6f6;
-  /* Spring colours — the only colour on the page. */
-  --spring-yellow: #f2c94c;
-  --spring-blue: #4f8fe6;
-  --spring-red: #e05252;
-  --spring-green: #4caf6e;
+  color-scheme: light;
+  --paper: #f4efe6;
+  --paper2: #ece5d6;
+  --paper3: #e2d9c6;
+  --ink: #1c1a17;
+  --ink-soft: #5b564d;
+  --ink-muted: #948c7e;
+  --rule: #d6ccb9;
+  --accent: #b4533a;
+  --accent-ink: #f8f3ea;
+  --brass: #a67f3c;
+  --danger: #9c2f2f;
+  /* Spring colours — the only other colour on the page. */
+  --spring-yellow: #e2b93b;
+  --spring-blue: #4a7fc4;
+  --spring-red: #c94a44;
+  --spring-green: #4f9a66;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #f5f5f5;
-    --muted: #9a9a9a;
-    --line: #262626;
-    --surface: #141414;
+    color-scheme: dark;
+    --paper: #161411;
+    --paper2: #201d18;
+    --paper3: #2a261f;
+    --ink: #f1ead9;
+    --ink-soft: #b8af9e;
+    --ink-muted: #7d7566;
+    --rule: #35302a;
+    --accent: #d9775c;
+    --accent-ink: #1a1512;
+    --brass: #c9a35e;
+    --danger: #e06b6b;
+    --spring-yellow: #e9c457;
+    --spring-blue: #6a9ad8;
+    --spring-red: #d9655e;
+    --spring-green: #67ad7d;
   }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-paper2: var(--paper2);
+  --color-paper3: var(--paper3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-brass: var(--brass);
+  --color-danger: var(--danger);
   --color-spring-yellow: var(--spring-yellow);
   --color-spring-blue: var(--spring-blue);
   --color-spring-red: var(--spring-red);
   --color-spring-green: var(--spring-green);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 html {
@@ -42,11 +72,35 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  position: relative;
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern", "liga";
+}
+
+/* Very subtle paper grain. Tiled 160px noise, not a full-page filter, so it stays cheap. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body::before {
+    mix-blend-mode: screen;
+    opacity: 0.03;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -55,45 +109,251 @@ body {
   }
 }
 
-/* Legal / long-form pages */
+::selection {
+  background: var(--paper3);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Typography utilities ---------- */
+
+/* Display serif: Fraunces at its largest optical size, slightly softened. */
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 0;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* Headings and sub-headings: Fraunces at text optical size. */
+.font-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variation-settings: "opsz" 48, "SOFT" 20, "WONK" 0;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* Numerals, prices, counters. */
+.font-numeral {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variation-settings: "opsz" 96, "SOFT" 10, "WONK" 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Small-caps eyebrow label. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.eyebrow-brass {
+  color: var(--brass);
+}
+
+/* Hairline rules */
+.rule {
+  border-top: 1px solid var(--rule);
+}
+.rule-double {
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+.rule-double::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Ornament: hairline with a centred diamond */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--brass);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--rule);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+}
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+.btn-accent:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+.btn-outline:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn-sm {
+  height: 2.25rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Inputs */
+.input {
+  height: 3rem;
+  width: 100%;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--paper2);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+.input::placeholder {
+  color: var(--ink-muted);
+}
+.input:focus {
+  border-color: var(--ink);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+/* Text links */
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  transition: text-decoration-color 150ms ease;
+}
+.link:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* ---------- Legal / long-form pages ---------- */
+.prose-legal {
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
 .prose-legal h2 {
-  font-size: 1.25rem;
-  line-height: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin-top: 2.5rem;
-  margin-bottom: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
 }
 .prose-legal h3 {
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-variation-settings: "opsz" 24, "SOFT" 10;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   margin-top: 1.75rem;
   margin-bottom: 0.5rem;
 }
 .prose-legal p,
 .prose-legal li {
-  color: var(--foreground);
-  line-height: 1.7;
+  color: var(--ink);
 }
 .prose-legal p {
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
 }
 .prose-legal ul {
-  list-style: disc;
-  padding-left: 1.25rem;
-  margin-bottom: 1rem;
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1.1rem;
 }
 .prose-legal li {
-  margin-bottom: 0.375rem;
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose-legal li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.75rem;
+  border-top: 1px solid var(--brass);
+}
+.prose-legal strong {
+  font-weight: 600;
+  color: var(--ink);
 }
 .prose-legal a {
+  color: var(--accent);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 .prose-legal code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.875em;
-  background: var(--surface);
-  padding: 0.1em 0.35em;
-  border-radius: 0.25rem;
+  font-size: 0.85em;
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
 }

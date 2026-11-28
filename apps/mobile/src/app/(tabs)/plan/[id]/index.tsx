@@ -7,7 +7,7 @@ import Animated, { useAnimatedRef } from "react-native-reanimated";
 import Sortable, { type SortableGridRenderItem } from "react-native-sortables";
 
 import { ClassItemRow } from "@/components/class-item-row";
-import { Button, Card, Row, Screen, Spacer, Text, useColors } from "@/components/ui";
+import { Button, Card, Eyebrow, Row, Rule, Screen, Spacer, Text, useColors } from "@/components/ui";
 import { Spacing } from "@/constants/theme";
 import {
   useClass,
@@ -92,27 +92,30 @@ export default function ClassBuilder() {
 
       <Animated.ScrollView ref={scrollRef} contentContainerStyle={{ paddingHorizontal: Spacing.md, paddingBottom: 120 }}>
         <Text variant="title">{cls.data?.title ?? "…"}</Text>
-        <Text tone="textSecondary">
+        <Text variant="small" tone="textSecondary">
           {cls.data?.apparatus === "mat" ? "Mat" : "Reformer"} · {cls.data?.length_min} min · {cls.data?.level}
         </Text>
-        <Spacer />
+        <Spacer size="sm" />
 
-        <Row style={{ gap: Spacing.sm }}>
-          <Card style={{ flex: 1, paddingVertical: Spacing.sm }}>
-            <Text variant="small" tone="textSecondary">Time</Text>
-            <Text variant="heading" tone={over > 120 ? "danger" : "text"}>
-              {Math.round(totalSec / 60)} <Text tone="textMuted">/ {cls.data?.length_min}</Text>
+        <Rule />
+        <Row style={{ paddingVertical: Spacing.md }}>
+          <View style={{ flex: 1 }}>
+            <Text variant="numeral" tone={over > 120 ? "danger" : "text"}>
+              {Math.round(totalSec / 60)}
+              <Text variant="small" tone="textMuted"> / {cls.data?.length_min}</Text>
             </Text>
-          </Card>
-          <Card style={{ flex: 1, paddingVertical: Spacing.sm }}>
-            <Text variant="small" tone="textSecondary">Spring changes</Text>
-            <Text variant="heading">{springChanges}</Text>
-          </Card>
-          <Card style={{ flex: 1, paddingVertical: Spacing.sm }}>
-            <Text variant="small" tone="textSecondary">Exercises</Text>
-            <Text variant="heading">{list.length}</Text>
-          </Card>
+            <Eyebrow>Minutes</Eyebrow>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text variant="numeral" tone={springChanges > 6 ? "accent" : "text"}>{springChanges}</Text>
+            <Eyebrow>Spring changes</Eyebrow>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text variant="numeral">{list.length}</Text>
+            <Eyebrow>Exercises</Eyebrow>
+          </View>
         </Row>
+        <Rule />
         <Spacer />
 
         {list.length === 0 ? (

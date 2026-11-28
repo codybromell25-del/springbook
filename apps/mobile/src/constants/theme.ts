@@ -1,53 +1,66 @@
 /**
- * Spring Notes design tokens.
- * Calm black & white. Greys for structure, ONE accent for the primary action,
- * and spring colours are the only other colour on screen (they carry meaning).
+ * Spring Notes design tokens — editorial letterpress.
+ * Mirrors packages/shared/src/theme.ts. Cream paper, deep ink, Fraunces for
+ * headings and numbers, Instrument Sans for UI, small-caps eyebrows, hairline
+ * rules, one terracotta accent. Spring colours are the only other colour.
  */
-import { Platform } from "react-native";
-
 export const Colors = {
   light: {
-    text: "#111111",
-    textSecondary: "#6B6F76",
-    textMuted: "#9AA0A6",
-    background: "#FFFFFF",
-    surface: "#F5F5F7",
-    surfaceSelected: "#E8E8EC",
-    border: "#E3E4E8",
-    accent: "#111111", // primary action = black on light
-    accentText: "#FFFFFF",
-    danger: "#C62828",
+    text: "#1C1A17",
+    textSecondary: "#5B564D",
+    textMuted: "#948C7E",
+    background: "#F4EFE6",
+    surface: "#ECE5D6",
+    surfaceSelected: "#E2D9C6",
+    border: "#D6CCB9",
+    accent: "#B4533A",
+    accentText: "#F8F3EA",
+    ink: "#1C1A17", // primary button fill
+    inkText: "#F4EFE6",
+    brass: "#A67F3C",
+    danger: "#9C2F2F",
   },
   dark: {
-    text: "#F5F5F7",
-    textSecondary: "#A0A4AB",
-    textMuted: "#6B6F76",
-    background: "#000000",
-    surface: "#161618",
-    surfaceSelected: "#242428",
-    border: "#2A2A2E",
-    accent: "#F5F5F7",
-    accentText: "#000000",
-    danger: "#EF5350",
+    text: "#F1EAD9",
+    textSecondary: "#B8AF9E",
+    textMuted: "#7D7566",
+    background: "#161411",
+    surface: "#201D18",
+    surfaceSelected: "#2A261F",
+    border: "#35302A",
+    accent: "#D9775C",
+    accentText: "#1A1512",
+    ink: "#F1EAD9",
+    inkText: "#161411",
+    brass: "#C9A35E",
+    danger: "#E06B6B",
   },
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light;
 
-export const Fonts = Platform.select({
-  ios: { sans: "system-ui", rounded: "ui-rounded", mono: "ui-monospace" },
-  default: { sans: "normal", rounded: "normal", mono: "monospace" },
-});
+export const Fonts = {
+  serif: "Fraunces_600SemiBold",
+  serifRegular: "Fraunces_400Regular",
+  serifItalic: "Fraunces_400Regular_Italic",
+  sans: "InstrumentSans_400Regular",
+  sansMedium: "InstrumentSans_500Medium",
+  sansSemiBold: "InstrumentSans_600SemiBold",
+} as const;
 
 export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 } as const;
-export const Radius = { sm: 8, md: 12, lg: 16, pill: 999 } as const;
+export const Radius = { sm: 4, md: 8, lg: 12, pill: 999 } as const;
 
 export const Type = {
-  title: { fontSize: 28, fontWeight: "600" as const, letterSpacing: -0.4 },
-  heading: { fontSize: 20, fontWeight: "600" as const, letterSpacing: -0.2 },
-  body: { fontSize: 16, fontWeight: "400" as const },
-  bodyStrong: { fontSize: 16, fontWeight: "600" as const },
-  small: { fontSize: 13, fontWeight: "400" as const },
+  title: { fontFamily: Fonts.serif, fontSize: 32, lineHeight: 36, letterSpacing: -0.6 },
+  heading: { fontFamily: Fonts.serif, fontSize: 22, lineHeight: 26, letterSpacing: -0.3 },
+  /** Big numbers (money, counters) */
+  numeral: { fontFamily: Fonts.serif, fontSize: 28, lineHeight: 32, letterSpacing: -0.4 },
+  body: { fontFamily: Fonts.sans, fontSize: 16, lineHeight: 22 },
+  bodyStrong: { fontFamily: Fonts.sansSemiBold, fontSize: 16, lineHeight: 22 },
+  small: { fontFamily: Fonts.sans, fontSize: 13, lineHeight: 18 },
+  /** Small-caps section label */
+  eyebrow: { fontFamily: Fonts.sansMedium, fontSize: 11, lineHeight: 14, letterSpacing: 1.6, textTransform: "uppercase" as const },
   /** Run-through "now" exercise — readable across a room */
-  display: { fontSize: 44, fontWeight: "700" as const, letterSpacing: -1 },
+  display: { fontFamily: Fonts.serif, fontSize: 46, lineHeight: 50, letterSpacing: -1 },
 } as const;

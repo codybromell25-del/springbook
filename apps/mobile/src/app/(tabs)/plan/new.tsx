@@ -1,31 +1,17 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, View } from "react-native";
 
-import { Button, Input, Row, Screen, Spacer, Text, useColors } from "@/components/ui";
-import { Radius, Spacing } from "@/constants/theme";
+import { Button, Chip, Eyebrow, Input, Row, Screen, Spacer, Text } from "@/components/ui";
+import { Spacing } from "@/constants/theme";
 import { useCreateClass, useStudios, type Apparatus, type Level } from "@/lib/data";
 
 function Choice<T extends string>({ options, value, onChange }: { options: { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
-  const c = useColors();
   return (
     <Row style={{ flexWrap: "wrap" }}>
-      {options.map((o) => {
-        const on = o.id === value;
-        return (
-          <Pressable
-            key={o.id}
-            onPress={() => onChange(o.id)}
-            accessibilityRole="radio"
-            accessibilityState={{ selected: on }}
-            style={[styles.chip, { backgroundColor: on ? c.accent : c.surface, borderColor: on ? c.accent : c.border }]}
-          >
-            <Text variant="bodyStrong" style={{ color: on ? c.accentText : c.text }}>
-              {o.label}
-            </Text>
-          </Pressable>
-        );
-      })}
+      {options.map((o) => (
+        <Chip key={o.id} label={o.label} on={o.id === value} onPress={() => onChange(o.id)} />
+      ))}
     </Row>
   );
 }
@@ -51,17 +37,20 @@ export default function NewClass() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: Spacing.xxl }} keyboardShouldPersistTaps="handled">
-        <Row style={{ justifyContent: "space-between", paddingVertical: Spacing.md }}>
-          <Text variant="title">New class</Text>
-          <Button title="Cancel" kind="ghost" onPress={() => router.back()} style={{ minHeight: 44 }} />
+        <Row style={{ justifyContent: "space-between", alignItems: "flex-end", paddingTop: Spacing.sm, paddingBottom: Spacing.md }}>
+          <View>
+            <Eyebrow>Plan</Eyebrow>
+            <Text variant="title">New class</Text>
+          </View>
+          <Button title="Cancel" kind="ghost" onPress={() => router.back()} style={{ minHeight: 40 }} />
         </Row>
 
-        <Text variant="small" tone="textSecondary">Apparatus</Text>
+        <Eyebrow>Apparatus</Eyebrow>
         <Spacer size="sm" />
         <Choice options={[{ id: "reformer", label: "Reformer" }, { id: "mat", label: "Mat" }]} value={apparatus} onChange={setApparatus} />
         <Spacer size="lg" />
 
-        <Text variant="small" tone="textSecondary">Length</Text>
+        <Eyebrow>Length</Eyebrow>
         <Spacer size="sm" />
         <Choice
           options={[{ id: "45", label: "45 min" }, { id: "55", label: "55 min" }]}
@@ -70,7 +59,7 @@ export default function NewClass() {
         />
         <Spacer size="lg" />
 
-        <Text variant="small" tone="textSecondary">Level</Text>
+        <Eyebrow>Level</Eyebrow>
         <Spacer size="sm" />
         <Choice
           options={[{ id: "beginner", label: "Beginner" }, { id: "intermediate", label: "Intermediate" }, { id: "advanced", label: "Advanced" }]}
@@ -81,7 +70,7 @@ export default function NewClass() {
 
         {studios.data && studios.data.length > 0 ? (
           <>
-            <Text variant="small" tone="textSecondary">Studio (optional — sets the spring colours)</Text>
+            <Eyebrow>Studio (optional — sets the spring colours)</Eyebrow>
             <Spacer size="sm" />
             <Choice
               options={[{ id: "", label: "None" }, ...studios.data.map((s) => ({ id: s.id, label: s.name }))]}
@@ -92,12 +81,12 @@ export default function NewClass() {
           </>
         ) : null}
 
-        <Text variant="small" tone="textSecondary">Title (optional)</Text>
+        <Eyebrow>Title (optional)</Eyebrow>
         <Spacer size="sm" />
         <Input placeholder={autoTitle} value={title} onChangeText={setTitle} returnKeyType="done" />
         <Spacer size="xl" />
 
-        <Button title="Start building" onPress={go} loading={create.isPending} />
+        <Button title="Start building" kind="accent" onPress={go} loading={create.isPending} />
         {create.error ? (
           <View style={{ paddingTop: Spacing.sm }}>
             <Text variant="small" tone="danger">{(create.error as Error).message}</Text>
@@ -108,6 +97,3 @@ export default function NewClass() {
   );
 }
 
-const styles = StyleSheet.create({
-  chip: { paddingHorizontal: Spacing.md, minHeight: 44, justifyContent: "center", borderRadius: Radius.pill, borderWidth: 1 },
-});

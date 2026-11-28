@@ -3,8 +3,8 @@ import * as Crypto from "expo-crypto";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, StyleSheet, View, useColorScheme } from "react-native";
 
-import { Button, Input, Screen, Spacer, Text } from "@/components/ui";
-import { Spacing } from "@/constants/theme";
+import { Button, Eyebrow, Input, Rule, Screen, Spacer, Text } from "@/components/ui";
+import { Fonts, Spacing } from "@/constants/theme";
 import { supabase } from "@/lib/supabase";
 
 /**
@@ -23,10 +23,7 @@ export default function SignIn() {
   async function sendCode() {
     setBusy(true);
     setError(null);
-    const { error } = await supabase.auth.signInWithOtp({
-      email: email.trim().toLowerCase(),
-      options: { shouldCreateUser: true },
-    });
+    const { error } = await supabase.auth.signInWithOtp({ email: email.trim().toLowerCase(), options: { shouldCreateUser: true } });
     setBusy(false);
     if (error) setError(error.message);
     else setStage("code");
@@ -63,15 +60,23 @@ export default function SignIn() {
     <Screen>
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
         <View style={styles.wrap}>
-          <Text variant="title">Spring Notes</Text>
-          <Spacer size="xs" />
-          <Text tone="textSecondary">Plan your classes. Know what you&apos;re owed.</Text>
-          <Spacer size="xl" />
+          <Eyebrow>For Pilates instructors</Eyebrow>
+          <Spacer size="sm" />
+          <Text variant="display" style={{ fontSize: 44, lineHeight: 46 }}>
+            Spring{"\n"}Notes
+          </Text>
+          <Spacer size="sm" />
+          <Text style={{ fontFamily: Fonts.serifItalic, fontSize: 18, lineHeight: 24 }} tone="textSecondary">
+            Plan your classes. Know what you&apos;re owed.
+          </Text>
+          <Rule ornament style={{ marginVertical: Spacing.xl }} />
 
           {stage === "email" ? (
             <>
+              <Eyebrow>Email address</Eyebrow>
+              <Spacer size="xs" />
               <Input
-                placeholder="Email address"
+                placeholder="you@example.com"
                 autoCapitalize="none"
                 autoComplete="email"
                 keyboardType="email-address"
@@ -82,18 +87,18 @@ export default function SignIn() {
                 returnKeyType="go"
               />
               <Spacer size="sm" />
-              <Button title="Continue with email" onPress={sendCode} loading={busy} disabled={!email.includes("@")} />
-              <Spacer size="xs" />
+              <Button title="Continue" onPress={sendCode} loading={busy} disabled={!email.includes("@")} />
+              <Spacer size="sm" />
               <Text variant="small" tone="textMuted" style={{ textAlign: "center" }}>
                 We&apos;ll email you a 6-digit code. No password needed.
               </Text>
             </>
           ) : (
             <>
-              <Text tone="textSecondary">Enter the code we sent to {email.trim()}</Text>
-              <Spacer size="sm" />
+              <Eyebrow>Code sent to {email.trim()}</Eyebrow>
+              <Spacer size="xs" />
               <Input
-                placeholder="6-digit code"
+                placeholder="000000"
                 keyboardType="number-pad"
                 textContentType="oneTimeCode"
                 autoComplete="one-time-code"
@@ -102,6 +107,7 @@ export default function SignIn() {
                 onSubmitEditing={verify}
                 maxLength={8}
                 autoFocus
+                style={{ fontFamily: Fonts.serif, fontSize: 24, letterSpacing: 6, textAlign: "center" }}
               />
               <Spacer size="sm" />
               <Button title="Sign in" onPress={verify} loading={busy} disabled={code.length < 6} />
@@ -115,13 +121,9 @@ export default function SignIn() {
               <Spacer size="lg" />
               <AppleAuthentication.AppleAuthenticationButton
                 buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-                buttonStyle={
-                  scheme === "dark"
-                    ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
-                    : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
-                }
-                cornerRadius={12}
-                style={{ height: 52 }}
+                buttonStyle={scheme === "dark" ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+                cornerRadius={4}
+                style={{ height: 50 }}
                 onPress={apple}
               />
             </>
@@ -142,5 +144,5 @@ export default function SignIn() {
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, justifyContent: "center", paddingBottom: Spacing.xxl },
+  wrap: { flex: 1, justifyContent: "center", paddingBottom: Spacing.xxl, maxWidth: 420, width: "100%", alignSelf: "center" },
 });

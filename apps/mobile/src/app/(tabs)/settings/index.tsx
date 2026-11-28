@@ -2,7 +2,7 @@ import * as Application from "expo-application";
 import { useRouter } from "expo-router";
 import { Alert, ScrollView } from "react-native";
 
-import { Button, Card, Row, Screen, Spacer, Text } from "@/components/ui";
+import { Button, Card, Header, Screen, Spacer, Text } from "@/components/ui";
 import { Spacing } from "@/constants/theme";
 import { useAuth } from "@/lib/auth";
 import { useProfile } from "@/lib/data";
@@ -47,9 +47,7 @@ export default function Settings() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: Spacing.xxl }}>
-        <Row style={{ paddingVertical: Spacing.md }}>
-          <Text variant="title">You</Text>
-        </Row>
+        <Header title="You" eyebrow="Account" />
 
         <Card>
           <Text variant="bodyStrong">{profile.data?.full_name || "Your name"}</Text>
