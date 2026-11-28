@@ -1,0 +1,46 @@
+# deps
+node_modules/
+.pnp
+.pnp.js
+
+# env / secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+
+# expo
+apps/mobile/.expo/
+apps/mobile/dist/
+apps/mobile/web-build/
+apps/mobile/ios/
+apps/mobile/android/
+*.orig.*
+*.jks
+*.p12
+*.key
+*.mobileprovision
+
+# next
+apps/web/.next/
+apps/web/out/
+apps/web/.vercel
+apps/web/next-env.d.ts
+
+# supabase
+supabase/.branches
+supabase/.temp
+supabase/.env
+
+# misc
+.DS_Store
+*.log
+npm-debug.log*
+coverage/
+*.tsbuildinfo
