@@ -42,9 +42,12 @@ const secureStorage = {
   },
 };
 
+// Expo Router pre-renders web routes in Node, where there is no window/storage.
+const isServer = Platform.OS === "web" && typeof window === "undefined";
+
 export const supabase = createClient(url, key, {
   auth: {
-    storage: Platform.OS === "web" ? AsyncStorage : secureStorage,
+    storage: isServer ? undefined : Platform.OS === "web" ? AsyncStorage : secureStorage,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: Platform.OS === "web",
