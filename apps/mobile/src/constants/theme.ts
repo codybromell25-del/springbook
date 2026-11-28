@@ -1,65 +1,53 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
+ * Spring Notes design tokens.
+ * Calm black & white. Greys for structure, ONE accent for the primary action,
+ * and spring colours are the only other colour on screen (they carry meaning).
  */
-
-import '@/global.css';
-
-import { Platform } from 'react-native';
+import { Platform } from "react-native";
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: "#111111",
+    textSecondary: "#6B6F76",
+    textMuted: "#9AA0A6",
+    background: "#FFFFFF",
+    surface: "#F5F5F7",
+    surfaceSelected: "#E8E8EC",
+    border: "#E3E4E8",
+    accent: "#111111", // primary action = black on light
+    accentText: "#FFFFFF",
+    danger: "#C62828",
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: "#F5F5F7",
+    textSecondary: "#A0A4AB",
+    textMuted: "#6B6F76",
+    background: "#000000",
+    surface: "#161618",
+    surfaceSelected: "#242428",
+    border: "#2A2A2E",
+    accent: "#F5F5F7",
+    accentText: "#000000",
+    danger: "#EF5350",
   },
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type ThemeColor = keyof typeof Colors.light;
 
 export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
+  ios: { sans: "system-ui", rounded: "ui-rounded", mono: "ui-monospace" },
+  default: { sans: "normal", rounded: "normal", mono: "monospace" },
 });
 
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
+export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 } as const;
+export const Radius = { sm: 8, md: 12, lg: 16, pill: 999 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+export const Type = {
+  title: { fontSize: 28, fontWeight: "600" as const, letterSpacing: -0.4 },
+  heading: { fontSize: 20, fontWeight: "600" as const, letterSpacing: -0.2 },
+  body: { fontSize: 16, fontWeight: "400" as const },
+  bodyStrong: { fontSize: 16, fontWeight: "600" as const },
+  small: { fontSize: 13, fontWeight: "400" as const },
+  /** Run-through "now" exercise — readable across a room */
+  display: { fontSize: 44, fontWeight: "700" as const, letterSpacing: -1 },
+} as const;
