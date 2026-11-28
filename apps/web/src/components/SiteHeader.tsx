@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { nav } from "@/lib/site";
 import { Logo } from "./Logo";
+import { AuthLink } from "./AuthLink";
 
 export function SiteHeader() {
   return (
@@ -17,6 +18,7 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <AuthLink />
           <Link href="/#waitlist" className="btn btn-primary btn-sm ml-1">
             Join the waitlist
           </Link>
