@@ -8,7 +8,7 @@ import {
   springSettingLabel,
   type ReformerBrand,
   type SpringSetting,
-} from "@springnotes/shared";
+} from "@/lib/springs";
 import { loadSharedClass, type SharedItem } from "@/lib/share";
 import { site } from "@/lib/site";
 

@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getAdminSupabase } from "@/lib/supabase/admin";
-import type { SpringSetting } from "@springnotes/shared";
+import type { SpringSetting } from "@/lib/springs";
 
 export type SharedClass = {
   token: string;
