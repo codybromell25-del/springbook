@@ -1,11 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Instrument_Sans } from "next/font/google";
+import { Bricolage_Grotesque, DM_Serif_Display, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-/* Display — DM Serif Display (SIL OFL). Single weight, visually heavy, true italic. */
+/* Headlines — Bricolage Grotesque (SIL OFL). Variable weight 200–800 with optical size and width axes. */
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  axes: ["opsz", "wdth"],
+  display: "swap",
+});
+
+/* Emphasis — DM Serif Display italic, for the one emphasised word in a headline. */
 const displaySerif = DM_Serif_Display({
   variable: "--font-display-serif",
   subsets: ["latin"],
@@ -57,15 +65,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  /* The site is always light, so one theme colour: paper. */
-  themeColor: "#F4EFE6",
+  /* The site is always light, so one theme colour: the page background. */
+  themeColor: "#FAFAF7",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${displaySerif.variable} ${instrumentSans.variable} h-full antialiased`}>
-      <head>
-      </head>
+    <html lang="en" className={`${bricolage.variable} ${displaySerif.variable} ${instrumentSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getSessionUser } from "@/lib/auth";
 
-const className = "eyebrow py-1.5 transition-colors hover:text-ink";
+const className = "nav-link hidden py-1.5 sm:inline-block";
 
 function LoginLink() {
   return (

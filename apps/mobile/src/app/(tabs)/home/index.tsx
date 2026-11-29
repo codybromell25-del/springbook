@@ -4,6 +4,8 @@ import { useRouter } from "expo-router";
 import { useMemo } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 
+import { Banner } from "@/components/banner";
+import { OfflineBadge } from "@/components/offline-badge";
 import { SpringDots } from "@/components/spring-dots";
 import { Button, Card, Eyebrow, Row, Rule, Screen, Spacer, Text, useColors } from "@/components/ui";
 import { Fonts, Radius, Spacing } from "@/constants/theme";
@@ -49,6 +51,7 @@ export default function Home() {
     <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: Spacing.xxl }} showsVerticalScrollIndicator={false}>
         <View style={{ paddingTop: Spacing.sm, paddingBottom: Spacing.lg }}>
+          <OfflineBadge />
           <Eyebrow>{today}</Eyebrow>
           <Text variant="title" style={{ marginTop: 4 }}>
             {greeting()}
@@ -60,11 +63,20 @@ export default function Home() {
           </Text>
         </View>
 
-        {/* Up next */}
+        <Banner />
+
+        {/* Up next — the whole card is the Start button */}
         <Eyebrow>Up next</Eyebrow>
         <Spacer size="sm" />
         {next ? (
-          <Pressable onPress={() => router.push({ pathname: "/(tabs)/plan/[id]", params: { id: next.id } })}>
+          <Pressable
+            accessibilityLabel={`Start ${next.title}`}
+            onPress={() =>
+              nextItems.data?.length
+                ? router.push({ pathname: "/(tabs)/plan/[id]/run", params: { id: next.id } })
+                : router.push({ pathname: "/(tabs)/plan/[id]", params: { id: next.id } })
+            }
+          >
             {({ pressed }) => (
               <Card style={{ opacity: pressed ? 0.8 : 1, padding: Spacing.lg }}>
                 {nextStudio ? (
@@ -88,14 +100,17 @@ export default function Home() {
                   {nextItems.data?.length ?? 0} exercises · {changes} spring changes · {mins || next.length_min} min
                 </Text>
                 <Spacer />
-                <Row>
-                  <Button
-                    title="Run-through"
-                    style={{ flex: 1.3, minHeight: 44, paddingHorizontal: Spacing.sm }}
-                    disabled={!nextItems.data?.length}
-                    onPress={() => router.push({ pathname: "/(tabs)/plan/[id]/run", params: { id: next.id } })}
-                  />
-                  <Button title="Card" kind="secondary" style={{ flex: 1, minHeight: 44 }} onPress={() => router.push({ pathname: "/(tabs)/plan/[id]/card", params: { id: next.id } })} />
+                <Row style={{ justifyContent: "space-between" }}>
+                  <Row style={{ gap: 6 }}>
+                    <Ionicons name={nextItems.data?.length ? "play" : "create-outline"} size={14} color={c.text} />
+                    <Text variant="bodyStrong" style={{ fontSize: 15 }}>
+                      {nextItems.data?.length ? "Tap to start" : "Tap to add exercises"}
+                    </Text>
+                  </Row>
+                  <Row>
+                    <Button title="Edit" kind="ghost" style={{ minHeight: 40, paddingHorizontal: Spacing.sm }} onPress={() => router.push({ pathname: "/(tabs)/plan/[id]", params: { id: next.id } })} />
+                    <Button title="Card" kind="secondary" style={{ minHeight: 40, paddingHorizontal: Spacing.md }} onPress={() => router.push({ pathname: "/(tabs)/plan/[id]/card", params: { id: next.id } })} />
+                  </Row>
                 </Row>
               </Card>
             )}

@@ -10,27 +10,32 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { Colors } from "@/constants/theme";
 import { AuthProvider, useAuth } from "@/lib/auth";
+import { useNeedsOnboarding } from "@/lib/onboarding";
 import { QueryProvider } from "@/lib/query";
 
 SplashScreen.preventAutoHideAsync();
 
 function AuthGate({ fontsReady }: { fontsReady: boolean }) {
   const { session, loading } = useAuth();
+  const needsOnboarding = useNeedsOnboarding();
   const segments = useSegments();
   const router = useRouter();
 
   useEffect(() => {
     if (loading || !fontsReady) return;
     const inAuth = segments[0] === "(auth)";
+    const inOnboarding = segments[0] === "onboarding";
     if (!session && !inAuth) router.replace("/(auth)/sign-in");
-    else if (session && inAuth) router.replace("/(tabs)/home");
+    else if (session && needsOnboarding === true && !inOnboarding) router.replace("/onboarding");
+    else if (session && inAuth && needsOnboarding === false) router.replace("/(tabs)/home");
     SplashScreen.hideAsync();
-  }, [session, loading, fontsReady, segments, router]);
+  }, [session, loading, fontsReady, segments, router, needsOnboarding]);
 
   if (!fontsReady) return null;
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(auth)" />
+      <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
       <Stack.Screen name="(tabs)" />
     </Stack>
   );

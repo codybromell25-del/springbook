@@ -1,7 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
-import { StyleSheet, type ColorValue } from "react-native";
+import { StyleSheet, View, type ColorValue } from "react-native";
 
+import { ToastHost } from "@/components/toast";
 import { useColors } from "@/components/ui";
 import { Fonts } from "@/constants/theme";
 
@@ -17,6 +18,7 @@ function icon(name: IoniconName) {
 export default function TabsLayout() {
   const c = useColors();
   return (
+    <View style={{ flex: 1 }}>
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -32,5 +34,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="money" options={{ title: "Money", tabBarIcon: icon("receipt-outline") }} />
       <Tabs.Screen name="settings" options={{ title: "You", tabBarIcon: icon("person-outline") }} />
     </Tabs>
+    <ToastHost />
+    </View>
   );
 }

@@ -2,6 +2,7 @@
  * Small set of primitives so every screen reads the same — letterpress edition.
  */
 import * as Haptics from "expo-haptics";
+import { Image } from "expo-image";
 import type { PropsWithChildren } from "react";
 import {
   ActivityIndicator,
@@ -21,6 +22,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Colors, Fonts, Radius, Spacing, Type } from "@/constants/theme";
+import { useSignedUrl } from "@/lib/data";
 
 export function useColors() {
   return Colors.light; // light only
@@ -208,3 +210,15 @@ const styles = StyleSheet.create({
   chip: { paddingHorizontal: Spacing.md, minHeight: 40, justifyContent: "center", borderRadius: Radius.pill, borderWidth: 1 },
   empty: { flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: Spacing.lg },
 });
+
+/** First photo of an exercise as a square thumbnail (signed URL, 1 h). Renders nothing without media. */
+export function ExerciseThumb({ path, size = 44, style }: { path: string | undefined; size?: number; style?: StyleProp<ViewStyle> }) {
+  const c = useColors();
+  const url = useSignedUrl(path);
+  if (!path) return null;
+  return (
+    <View style={[{ width: size, height: size, borderRadius: Radius.sm, overflow: "hidden", backgroundColor: c.surfaceSelected }, style]}>
+      {url.data ? <Image source={{ uri: url.data }} style={{ width: size, height: size }} contentFit="cover" transition={150} /> : null}
+    </View>
+  );
+}

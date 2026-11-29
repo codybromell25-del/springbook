@@ -1,11 +1,13 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet } from "react-native";
+import * as Haptics from "expo-haptics";
+import { Pressable, ScrollView, StyleSheet } from "react-native";
 
 import { SpringDots } from "@/components/spring-dots";
+import { toast } from "@/components/toast";
 import { Button, Input, Row, Screen, Spacer, Text, useColors, Eyebrow } from "@/components/ui";
 import { Radius, Spacing } from "@/constants/theme";
-import { useClass, useClassItems, useDeleteClassItem, useStudios, useUpdateClassItem, type ClassItem, type SpringSetting } from "@/lib/data";
+import { useAddClassItem, useClass, useClassItems, useDeleteClassItem, useStudios, useUpdateClassItem, type ClassItem, type SpringSetting } from "@/lib/data";
 
 const WEIGHTS: { id: keyof SpringSetting; label: string }[] = [
   { id: "very_light", label: "Very light" },
@@ -49,6 +51,7 @@ function EditItemForm({
   const c = useColors();
   const update = useUpdateClassItem();
   const remove = useDeleteClassItem();
+  const readd = useAddClassItem();
   const [draft, setDraft] = useState<ClassItem>(item);
   const id = classId;
   const itemId = item.id;
@@ -78,18 +81,14 @@ function EditItemForm({
     router.back();
   }
 
-  function confirmRemove() {
-    Alert.alert("Remove from class?", undefined, [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Remove",
-        style: "destructive",
-        onPress: async () => {
-          await remove.mutateAsync({ id: itemId!, class_id: id! });
-          router.back();
-        },
-      },
-    ]);
+  /** Remove immediately; the toast's Undo re-inserts the same row (same id and position). */
+  function removeNow() {
+    const snapshot = item;
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+    // Undo waits for the delete to settle so the re-insert can't race it (409 on the same id).
+    const gone = remove.mutateAsync({ id: itemId, class_id: id }).catch(() => undefined);
+    router.back();
+    toast(`Removed ${snapshot.name}`, { action: { label: "Undo", onPress: () => void gone.then(() => readd.mutate(snapshot)) } });
   }
 
   return (
@@ -105,7 +104,7 @@ function EditItemForm({
 
         <Eyebrow>Time</Eyebrow>
         <Spacer size="xs" />
-        <Row>
+        <Row style={{ flexWrap: "wrap" }}>
           {[1, 2, 3, 4, 5].map((m) => {
             const on = draft.duration_sec === m * 60;
             return (
@@ -134,9 +133,9 @@ function EditItemForm({
             ))}
             <Spacer />
             <Row>
-              <Input placeholder="Bar" value={draft.bar ?? ""} onChangeText={(bar) => setDraft({ ...draft, bar })} style={{ flex: 1 }} />
-              <Input placeholder="Headrest" value={draft.headrest ?? ""} onChangeText={(headrest) => setDraft({ ...draft, headrest })} style={{ flex: 1 }} />
-              <Input placeholder="Straps" value={draft.straps ?? ""} onChangeText={(straps) => setDraft({ ...draft, straps })} style={{ flex: 1 }} />
+              <Input placeholder="Bar" value={draft.bar ?? ""} onChangeText={(bar) => setDraft({ ...draft, bar })} style={styles.third} />
+              <Input placeholder="Headrest" value={draft.headrest ?? ""} onChangeText={(headrest) => setDraft({ ...draft, headrest })} style={styles.third} />
+              <Input placeholder="Straps" value={draft.straps ?? ""} onChangeText={(straps) => setDraft({ ...draft, straps })} style={styles.third} />
             </Row>
             <Spacer />
           </>
@@ -171,7 +170,7 @@ function EditItemForm({
         <Input multiline value={draft.note ?? ""} onChangeText={(note) => setDraft({ ...draft, note })} style={{ minHeight: 72, paddingTop: Spacing.sm }} />
         <Spacer size="xl" />
 
-        <Button title="Remove from class" kind="danger" onPress={confirmRemove} />
+        <Button title="Remove from class" kind="danger" onPress={removeNow} />
       </ScrollView>
     </Screen>
   );
@@ -181,4 +180,5 @@ const styles = StyleSheet.create({
   chip: { paddingHorizontal: Spacing.md, minHeight: 44, justifyContent: "center", borderRadius: Radius.pill },
   springRow: { paddingVertical: Spacing.xs, borderBottomWidth: StyleSheet.hairlineWidth },
   stepper: { minHeight: 40, width: 44, paddingHorizontal: 0 },
+  third: { flex: 1, minWidth: 0 },
 });

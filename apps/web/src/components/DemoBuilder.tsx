@@ -216,9 +216,9 @@ export function DemoBuilder() {
   }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[0.95fr_1.05fr]">
       {/* Library */}
-      <div>
+      <div className="card min-w-0 p-5 sm:p-8">
         <div className="flex items-baseline justify-between border-b border-ink pb-3">
           <h3 className="eyebrow !text-ink">Reformer library</h3>
           <span className="eyebrow">{LIBRARY.length} exercises</span>
@@ -247,7 +247,7 @@ export function DemoBuilder() {
       </div>
 
       {/* Your class */}
-      <div className="rounded-[4px] border border-rule bg-paper2 p-5 sm:p-7">
+      <div className="card min-w-0 p-5 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink pb-3">
           <h3 className="eyebrow !text-ink">Your class</h3>
           <button
@@ -364,7 +364,7 @@ export function DemoBuilder() {
         </div>
       </div>
 
-      <div className="flex justify-center lg:col-span-2">
+      <div className="flex min-w-0 justify-center pt-2 lg:col-span-2">
         <Link href="/#waitlist" className="btn btn-primary">
           Join the waitlist
         </Link>
@@ -398,7 +398,7 @@ function Stat({
       <dd className="mt-1 flex flex-wrap items-baseline gap-x-2">
         <span
           key={animate ? pulseKey : undefined}
-          className={`font-numeral block text-[2.25rem] leading-none sm:text-[2.75rem] ${animate && pulseKey > 0 ? "demo-pulse" : ""}`}
+          className={`font-numeral block text-[2rem] leading-none sm:text-[2.75rem] ${animate && pulseKey > 0 ? "demo-pulse" : ""}`}
         >
           {value}
         </span>
@@ -421,7 +421,7 @@ function IconButton({
     <button
       type="button"
       aria-label={label}
-      className="grid h-8 w-8 place-items-center rounded-full text-ink-soft transition-colors hover:bg-paper3 hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent"
+      className="grid h-8 w-8 place-items-center rounded-full text-ink-soft transition-colors hover:bg-paper2 hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent"
       {...rest}
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

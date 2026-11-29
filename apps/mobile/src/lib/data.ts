@@ -2,7 +2,8 @@
  * Data access layer. Screens only ever import hooks from here, so the storage
  * engine (Supabase direct today, PowerSync later) can change in one place.
  */
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, type UseMutationResult } from "@tanstack/react-query";
+import * as Crypto from "expo-crypto";
 
 import { useAuth } from "./auth";
 import { supabase } from "./supabase";
@@ -38,6 +39,8 @@ export type Exercise = {
   cues: string[];
   progressions: string | null;
   regressions: string | null;
+  source_id: string | null;
+  media_paths: string[];
 };
 
 export type ClassPlan = {
@@ -103,6 +106,25 @@ function must<T>(res: { data: T | null; error: { message: string } | null }): T 
   return res.data as T;
 }
 
+/** Client-side UUID so optimistic rows have a stable id before the server replies. */
+export function newId() {
+  return Crypto.randomUUID();
+}
+
+/**
+ * Wrap a mutation whose variables need an `id`: callers may omit it and one is
+ * generated up front, so onMutate and mutationFn see the same id.
+ */
+function withId<TData, TError, TVars extends { id: string }, TCtx>(m: UseMutationResult<TData, TError, TVars, TCtx>) {
+  type Loose = Omit<TVars, "id"> & { id?: string };
+  const fill = (v: Loose) => ({ ...v, id: v.id ?? newId() }) as TVars;
+  return {
+    ...m,
+    mutate: (v: Loose, opts?: Parameters<typeof m.mutate>[1]) => m.mutate(fill(v), opts),
+    mutateAsync: (v: Loose, opts?: Parameters<typeof m.mutateAsync>[1]) => m.mutateAsync(fill(v), opts),
+  };
+}
+
 // ---- Profile ----
 export function useProfile() {
   const { session } = useAuth();
@@ -159,13 +181,160 @@ export function useExercises(apparatus?: Apparatus) {
   });
 }
 
+/** One exercise. Served from any cached list first, then fetched. */
+export function useExercise(id: string | undefined) {
+  const qc = useQueryClient();
+  return useQuery({
+    queryKey: ["exercise", id],
+    enabled: !!id,
+    initialData: () => {
+      for (const q of qc.getQueriesData<Exercise[]>({ queryKey: ["exercises"] })) {
+        const hit = q[1]?.find((e) => e.id === id);
+        if (hit) return hit;
+      }
+      return undefined;
+    },
+    initialDataUpdatedAt: () => qc.getQueryState(["exercises", "all"])?.dataUpdatedAt,
+    queryFn: async () => must(await supabase.from("exercises").select("*").eq("id", id!).single<Exercise>()),
+  });
+}
+
+/** Patch every cached exercise list (all apparatus variants) in place. */
+function patchExerciseLists(qc: ReturnType<typeof useQueryClient>, fn: (list: Exercise[]) => Exercise[]) {
+  for (const [key, data] of qc.getQueriesData<Exercise[]>({ queryKey: ["exercises"] })) {
+    if (data) qc.setQueryData(key, fn(data));
+  }
+}
+
+const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+
+export type ExerciseUpsert = Partial<Exercise> & { name: string; apparatus: Apparatus };
+
+/**
+ * Create or update one of my exercises. Inserts get a client-side id so the
+ * optimistic row is stable; starter rows (owner_id null) are never written —
+ * use useCopyExercise for those.
+ */
 export function useUpsertExercise() {
   const qc = useQueryClient();
   const { session } = useAuth();
-  return useMutation({
-    mutationFn: async (e: Partial<Exercise> & { name: string; apparatus: Apparatus }) =>
+  const m = useMutation({
+    mutationFn: async (e: ExerciseUpsert & { id: string }) =>
       must(await supabase.from("exercises").upsert({ ...e, owner_id: session!.user.id }).select().single<Exercise>()),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["exercises"] }),
+    onMutate: async (e) => {
+      await qc.cancelQueries({ queryKey: ["exercises"] });
+      const prev = qc.getQueriesData<Exercise[]>({ queryKey: ["exercises"] });
+      const prevOne = qc.getQueryData<Exercise>(["exercise", e.id]);
+      const row: Exercise = {
+        owner_id: session!.user.id,
+        source_id: null,
+        level: "beginner",
+        movement_pattern: null,
+        default_duration_sec: 120,
+        springs: null,
+        bar: null,
+        headrest: null,
+        straps: null,
+        setup: null,
+        why: null,
+        cues: [],
+        progressions: null,
+        regressions: null,
+        media_paths: [],
+        ...(prevOne ?? {}),
+        ...e,
+      };
+      patchExerciseLists(qc, (list) => {
+        const i = list.findIndex((x) => x.id === e.id);
+        const next = i >= 0 ? list.map((x) => (x.id === e.id ? { ...x, ...row } : x)) : [...list, row];
+        return next.sort(byName);
+      });
+      qc.setQueryData(["exercise", e.id], row);
+      return { prev, prevOne };
+    },
+    onError: (_e, v, ctx) => {
+      for (const [key, data] of ctx?.prev ?? []) qc.setQueryData(key, data);
+      qc.setQueryData(["exercise", v.id], ctx?.prevOne);
+    },
+    onSettled: (_d, _e, v) => {
+      qc.invalidateQueries({ queryKey: ["exercises"] });
+      qc.invalidateQueries({ queryKey: ["exercise", v.id] });
+    },
+  });
+  return withId(m);
+}
+
+/** Make my own editable copy of a starter (or any) exercise. */
+export function useCopyExercise() {
+  const upsert = useUpsertExercise();
+  return {
+    ...upsert,
+    mutateAsync: (src: Exercise) => {
+      const { id: _id, owner_id: _o, ...rest } = src;
+      return upsert.mutateAsync({ ...rest, source_id: src.id, media_paths: [] });
+    },
+  };
+}
+
+export function useDeleteExercise() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => must(await supabase.from("exercises").update({ archived: true }).eq("id", id).select()),
+    onMutate: async (id) => {
+      await qc.cancelQueries({ queryKey: ["exercises"] });
+      const prev = qc.getQueriesData<Exercise[]>({ queryKey: ["exercises"] });
+      patchExerciseLists(qc, (list) => list.filter((x) => x.id !== id));
+      return { prev };
+    },
+    onError: (_e, _v, ctx) => {
+      for (const [key, data] of ctx?.prev ?? []) qc.setQueryData(key, data);
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: ["exercises"] }),
+  });
+}
+
+/** Un-archive (undo for useDeleteExercise). */
+export function useRestoreExercise() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (e: Exercise) => must(await supabase.from("exercises").update({ archived: false }).eq("id", e.id).select()),
+    onMutate: async (e) => {
+      patchExerciseLists(qc, (list) => (list.some((x) => x.id === e.id) ? list : [...list, e].sort(byName)));
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: ["exercises"] }),
+  });
+}
+
+// ---- Media (Supabase Storage bucket `media`) ----
+const MEDIA_BUCKET = "media";
+
+/** Upload a local image to `${userId}/${exerciseId}/${uuid}.jpg` and return its storage path. */
+export async function uploadExercisePhoto(userId: string, exerciseId: string, localUri: string): Promise<string> {
+  const res = await fetch(localUri);
+  const buf = await res.arrayBuffer();
+  const path = `${userId}/${exerciseId}/${newId()}.jpg`;
+  const { error } = await supabase.storage.from(MEDIA_BUCKET).upload(path, buf, { contentType: "image/jpeg", upsert: false });
+  if (error) throw new Error(error.message);
+  return path;
+}
+
+export async function removeExercisePhoto(path: string) {
+  const { error } = await supabase.storage.from(MEDIA_BUCKET).remove([path]);
+  if (error) throw new Error(error.message);
+}
+
+/** Signed URL for a storage path, cached for ~55 minutes (URLs last 1 h). */
+export function useSignedUrl(path: string | undefined) {
+  return useQuery({
+    queryKey: ["signed_url", path],
+    enabled: !!path,
+    staleTime: 1000 * 60 * 55,
+    gcTime: 1000 * 60 * 60,
+    queryFn: async () => {
+      const { data, error } = await supabase.storage.from(MEDIA_BUCKET).createSignedUrl(path!, 3600);
+      if (error) throw new Error(error.message);
+      return data.signedUrl;
+    },
   });
 }
 
@@ -188,31 +357,76 @@ export function useClass(id: string | undefined) {
   });
 }
 
+async function fetchClassItemsRaw(classId: string) {
+  return must(await supabase.from("class_items").select("*").eq("class_id", classId).order("position").returns<ClassItem[]>());
+}
+
 export function useClassItems(classId: string | undefined) {
   return useQuery({
     queryKey: ["class_items", classId],
     enabled: !!classId,
-    queryFn: async () =>
-      must(await supabase.from("class_items").select("*").eq("class_id", classId!).order("position").returns<ClassItem[]>()),
+    queryFn: () => fetchClassItemsRaw(classId!),
   });
 }
+
+/** Imperative read of a class's items (cache first), for duplicate/delete from the list. */
+export function useFetchClassItems() {
+  const qc = useQueryClient();
+  return (classId: string) => qc.fetchQuery({ queryKey: ["class_items", classId], queryFn: () => fetchClassItemsRaw(classId), staleTime: 1000 * 30 });
+}
+
+/** Patch the user's class list (key ["classes", userId]) in place. */
+function patchClassList(qc: ReturnType<typeof useQueryClient>, userId: string | undefined, fn: (list: ClassPlan[]) => ClassPlan[]) {
+  const key = ["classes", userId];
+  const prev = qc.getQueryData<ClassPlan[]>(key);
+  if (prev) qc.setQueryData(key, fn(prev));
+  return prev;
+}
+
+const byUpdated = (a: ClassPlan, b: ClassPlan) => b.updated_at.localeCompare(a.updated_at);
+
+export type ClassCreate = Pick<ClassPlan, "title" | "apparatus" | "level" | "length_min"> & { studio_id?: string | null; notes?: string | null };
 
 export function useCreateClass() {
   const qc = useQueryClient();
   const { session } = useAuth();
-  return useMutation({
-    mutationFn: async (c: Pick<ClassPlan, "title" | "apparatus" | "level" | "length_min"> & { studio_id?: string | null }) =>
+  const m = useMutation({
+    mutationFn: async (c: ClassCreate & { id: string }) =>
       must(await supabase.from("classes").insert({ ...c, owner_id: session!.user.id }).select().single<ClassPlan>()),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["classes"] }),
+    onMutate: async (c) => {
+      await qc.cancelQueries({ queryKey: ["classes"] });
+      const row: ClassPlan = { studio_id: null, notes: null, updated_at: new Date().toISOString(), ...c };
+      const prev = patchClassList(qc, session?.user.id, (list) => [row, ...list]);
+      qc.setQueryData(["classes", c.id], row);
+      return { prev };
+    },
+    onError: (_e, c, ctx) => {
+      if (ctx?.prev) qc.setQueryData(["classes", session?.user.id], ctx.prev);
+      qc.removeQueries({ queryKey: ["classes", c.id] });
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: ["classes"] }),
   });
+  return withId(m);
 }
 
 export function useUpdateClass() {
   const qc = useQueryClient();
+  const { session } = useAuth();
   return useMutation({
     mutationFn: async ({ id, ...patch }: Partial<ClassPlan> & { id: string }) =>
       must(await supabase.from("classes").update(patch).eq("id", id).select().single<ClassPlan>()),
-    onSuccess: (_d, v) => {
+    onMutate: async ({ id, ...patch }) => {
+      await qc.cancelQueries({ queryKey: ["classes"] });
+      const prevOne = qc.getQueryData<ClassPlan>(["classes", id]);
+      const prev = patchClassList(qc, session?.user.id, (list) => list.map((x) => (x.id === id ? { ...x, ...patch } : x)));
+      if (prevOne) qc.setQueryData(["classes", id], { ...prevOne, ...patch });
+      return { prev, prevOne };
+    },
+    onError: (_e, v, ctx) => {
+      if (ctx?.prev) qc.setQueryData(["classes", session?.user.id], ctx.prev);
+      if (ctx?.prevOne) qc.setQueryData(["classes", v.id], ctx.prevOne);
+    },
+    onSettled: (_d, _e, v) => {
       qc.invalidateQueries({ queryKey: ["classes"] });
       qc.invalidateQueries({ queryKey: ["classes", v.id] });
     },
@@ -221,20 +435,94 @@ export function useUpdateClass() {
 
 export function useDeleteClass() {
   const qc = useQueryClient();
+  const { session } = useAuth();
   return useMutation({
     mutationFn: async (id: string) => must(await supabase.from("classes").delete().eq("id", id).select()),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["classes"] }),
+    onMutate: async (id) => {
+      await qc.cancelQueries({ queryKey: ["classes"] });
+      const prev = patchClassList(qc, session?.user.id, (list) => list.filter((x) => x.id !== id));
+      return { prev };
+    },
+    onError: (_e, _v, ctx) => {
+      if (ctx?.prev) qc.setQueryData(["classes", session?.user.id], ctx.prev);
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: ["classes"] }),
   });
 }
+
+/**
+ * Re-create a class and its items with their original ids (undo for delete).
+ * Class logs that pointed at the class were set to null on delete and are not relinked.
+ */
+export function useRestoreClass() {
+  const qc = useQueryClient();
+  const { session } = useAuth();
+  return useMutation({
+    mutationFn: async ({ cls, items }: { cls: ClassPlan; items: ClassItem[] }) => {
+      const uid = session!.user.id;
+      must(await supabase.from("classes").insert({ ...cls, owner_id: uid }).select());
+      if (items.length) must(await supabase.from("class_items").insert(items.map((i) => ({ ...i, class_id: cls.id, owner_id: uid }))).select());
+      return cls;
+    },
+    onMutate: async ({ cls, items }) => {
+      patchClassList(qc, session?.user.id, (list) => (list.some((x) => x.id === cls.id) ? list : [cls, ...list].sort(byUpdated)));
+      qc.setQueryData(["classes", cls.id], cls);
+      qc.setQueryData(["class_items", cls.id], items);
+    },
+    onSettled: (_d, _e, v) => {
+      qc.invalidateQueries({ queryKey: ["classes"] });
+      qc.invalidateQueries({ queryKey: ["class_items", v.cls.id] });
+    },
+  });
+}
+
+/** Copy a class and its items as "Title (copy)". Returns the new class. */
+export function useDuplicateClass() {
+  const qc = useQueryClient();
+  const { session } = useAuth();
+  return useMutation({
+    mutationFn: async ({ cls, items, newId: id }: { cls: ClassPlan; items: ClassItem[]; newId: string }) => {
+      const uid = session!.user.id;
+      const { id: _oldId, updated_at: _u, ...rest } = cls;
+      const created = must(await supabase.from("classes").insert({ ...rest, id, title: `${cls.title} (copy)`, owner_id: uid }).select().single<ClassPlan>());
+      if (items.length) {
+        const rows = items.map((i) => {
+          const { id: _iid, ...r } = i;
+          return { ...r, id: newId(), class_id: id, owner_id: uid };
+        });
+        must(await supabase.from("class_items").insert(rows).select());
+      }
+      return created;
+    },
+    onMutate: async ({ cls, newId: id }) => {
+      const row: ClassPlan = { ...cls, id, title: `${cls.title} (copy)`, updated_at: new Date().toISOString() };
+      patchClassList(qc, session?.user.id, (list) => [row, ...list]);
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: ["classes"] }),
+  });
+}
+
+/** Sort by position, then keep insertion order for ties. */
+const byPosition = (a: ClassItem, b: ClassItem) => a.position - b.position;
 
 export function useAddClassItem() {
   const qc = useQueryClient();
   const { session } = useAuth();
-  return useMutation({
-    mutationFn: async (item: Omit<ClassItem, "id"> ) =>
+  const m = useMutation({
+    mutationFn: async (item: ClassItem) =>
       must(await supabase.from("class_items").insert({ ...item, owner_id: session!.user.id }).select().single<ClassItem>()),
-    onSuccess: (_d, v) => qc.invalidateQueries({ queryKey: ["class_items", v.class_id] }),
+    onMutate: async (item) => {
+      await qc.cancelQueries({ queryKey: ["class_items", item.class_id] });
+      const prev = qc.getQueryData<ClassItem[]>(["class_items", item.class_id]);
+      if (prev && !prev.some((x) => x.id === item.id)) {
+        qc.setQueryData(["class_items", item.class_id], [...prev, item].sort(byPosition));
+      }
+      return { prev };
+    },
+    onError: (_e, v, ctx) => ctx?.prev && qc.setQueryData(["class_items", v.class_id], ctx.prev),
+    onSettled: (_d, _e, v) => qc.invalidateQueries({ queryKey: ["class_items", v.class_id] }),
   });
+  return withId(m);
 }
 
 export function useUpdateClassItem() {
@@ -242,7 +530,14 @@ export function useUpdateClassItem() {
   return useMutation({
     mutationFn: async ({ id, class_id, ...patch }: Partial<ClassItem> & { id: string; class_id: string }) =>
       must(await supabase.from("class_items").update(patch).eq("id", id).select().single<ClassItem>()),
-    onSuccess: (_d, v) => qc.invalidateQueries({ queryKey: ["class_items", v.class_id] }),
+    onMutate: async ({ id, class_id, ...patch }) => {
+      await qc.cancelQueries({ queryKey: ["class_items", class_id] });
+      const prev = qc.getQueryData<ClassItem[]>(["class_items", class_id]);
+      if (prev) qc.setQueryData(["class_items", class_id], prev.map((x) => (x.id === id ? { ...x, ...patch } : x)));
+      return { prev };
+    },
+    onError: (_e, v, ctx) => ctx?.prev && qc.setQueryData(["class_items", v.class_id], ctx.prev),
+    onSettled: (_d, _e, v) => qc.invalidateQueries({ queryKey: ["class_items", v.class_id] }),
   });
 }
 
@@ -250,7 +545,14 @@ export function useDeleteClassItem() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ id }: { id: string; class_id: string }) => must(await supabase.from("class_items").delete().eq("id", id).select()),
-    onSuccess: (_d, v) => qc.invalidateQueries({ queryKey: ["class_items", v.class_id] }),
+    onMutate: async ({ id, class_id }) => {
+      await qc.cancelQueries({ queryKey: ["class_items", class_id] });
+      const prev = qc.getQueryData<ClassItem[]>(["class_items", class_id]);
+      if (prev) qc.setQueryData(["class_items", class_id], prev.filter((x) => x.id !== id));
+      return { prev };
+    },
+    onError: (_e, v, ctx) => ctx?.prev && qc.setQueryData(["class_items", v.class_id], ctx.prev),
+    onSettled: (_d, _e, v) => qc.invalidateQueries({ queryKey: ["class_items", v.class_id] }),
   });
 }
 
