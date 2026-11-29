@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DemoBuilder } from "@/components/DemoBuilder";
+import { PhoneDemo } from "@/components/PhoneDemo";
 import {
   FeatureCards,
   HeroStage,
@@ -118,17 +118,8 @@ export default function Home() {
       {/* 5. Try it */}
       <section id="try" className="scroll-mt-20 pb-18 sm:pb-24">
         <Container>
-          <div className="panel px-5 py-12 sm:px-10 sm:py-16 lg:px-14">
-            <div className="mx-auto max-w-[40rem] text-center">
-              <p className="eyebrow">The builder</p>
-              <h2 className="font-headline mt-4 text-[2.5rem] sm:text-[3rem]">
-                Try the builder. <em>No sign-up.</em>
-              </h2>
-              <p className="mt-5 text-ink-soft">Add a few exercises and watch the spring changes fall.</p>
-            </div>
-            <div className="mt-10 sm:mt-12">
-              <DemoBuilder />
-            </div>
+          <div className="panel overflow-hidden px-5 py-12 sm:px-10 sm:py-16 lg:px-14">
+            <PhoneDemo />
           </div>
         </Container>
       </section>
