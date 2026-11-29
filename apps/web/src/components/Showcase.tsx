@@ -216,8 +216,7 @@ export function FeatureCards() {
           <p className="mt-4 max-w-[26rem] text-[1.0625rem] leading-7 text-ink-soft">{f.caption}</p>
           <div
             aria-hidden="true"
-            className="absolute top-[300px] w-[300px] origin-top-right transform-gpu sm:top-[272px]"
-            style={{ transform: `rotate(${f.tilt}deg) scale(0.82)`, right: f.tilt < 0 ? 12 : -8 }}
+            className="absolute left-1/2 top-[300px] w-[300px] origin-top -translate-x-1/2 transform-gpu scale-[0.82] sm:top-[272px]"
           >
             <ShadowPhone>{f.screen}</ShadowPhone>
           </div>
@@ -251,7 +250,7 @@ export function FeatureCards() {
             </ol>
           </div>
           <div aria-hidden="true" className="relative h-[300px] overflow-hidden md:h-auto md:min-h-[520px]">
-            <div className="absolute left-1/2 top-[48px] origin-top -translate-x-1/2 transform-gpu scale-[0.82] sm:scale-100 md:left-auto md:right-[64px] md:translate-x-0 lg:top-[64px]">
+            <div className="absolute left-1/2 top-[48px] origin-top -translate-x-1/2 transform-gpu scale-[0.82] sm:scale-100 lg:top-[64px]">
               <ShadowPhone>
                 <MoneyScreen />
               </ShadowPhone>
