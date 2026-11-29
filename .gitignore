@@ -50,5 +50,3 @@ coverage/
 # local test credentials
 docs/*.local.md
 
-# Expo web build is generated into the site at build time
-apps/web/public/app/
