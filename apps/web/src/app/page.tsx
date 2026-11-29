@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DemoBuilder } from "@/components/DemoBuilder";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { StoreBadges } from "@/components/StoreBadges";
 import { WaitlistForm } from "@/components/WaitlistForm";
@@ -117,6 +118,24 @@ export default function Home() {
 
       <Ornament />
 
+      {/* Try it — live demo builder */}
+      <section id="try" className="scroll-mt-20">
+        <div className="mx-auto max-w-[1100px] px-5 py-20 sm:px-8 sm:py-28">
+          <p className="eyebrow">The builder</p>
+          <h2 className="font-display mt-6 text-[2.25rem] sm:text-[3rem]">
+            Try it. <span className="italic">No sign-up.</span>
+          </h2>
+          <p className="mt-5 max-w-lg leading-7 text-ink-soft">
+            Add a few exercises and watch the spring changes fall.
+          </p>
+          <div className="mt-12">
+            <DemoBuilder />
+          </div>
+        </div>
+      </section>
+
+      <Ornament />
+
       {/* Problem */}
       <section className="mx-auto max-w-[1100px] px-5 py-20 sm:px-8 sm:py-28">
         <p className="eyebrow">The problem</p>
@@ -186,9 +205,12 @@ export default function Home() {
           <div>
             <p className="eyebrow">Pricing</p>
             <h2 className="font-display mt-6 text-[2.25rem] sm:text-[3rem]">
-              Less than a third of one class fee.
+              Less than a third of one class.
             </h2>
-            <p className="mt-6 max-w-md leading-7 text-ink-soft">
+            <p className="mt-5 text-lg leading-8 text-ink">
+              {site.pricing.monthly} a month, or {site.pricing.yearly} a year — two months free.
+            </p>
+            <p className="mt-4 max-w-md leading-7 text-ink-soft">
               One plan, everything included. Start with a {site.pricing.trialDays}-day free trial
               and cancel any time from your phone&apos;s subscription settings.
             </p>
