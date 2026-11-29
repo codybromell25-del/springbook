@@ -125,9 +125,12 @@ export function useUpdateProfile() {
 
 // ---- Studios ----
 export function useStudios() {
+  const { session } = useAuth();
   return useQuery({
-    queryKey: ["studios"],
-    queryFn: async () => must(await supabase.from("studios").select("*").eq("archived", false).order("name").returns<Studio[]>()),
+    queryKey: ["studios", session?.user.id],
+    enabled: !!session,
+    queryFn: async () =>
+      must(await supabase.from("studios").select("*").eq("owner_id", session!.user.id).eq("archived", false).order("name").returns<Studio[]>()),
   });
 }
 
@@ -143,10 +146,13 @@ export function useUpsertStudio() {
 
 // ---- Library ----
 export function useExercises(apparatus?: Apparatus) {
+  const { session } = useAuth();
   return useQuery({
-    queryKey: ["exercises", apparatus ?? "all"],
+    queryKey: ["exercises", apparatus ?? "all", session?.user.id],
+    enabled: !!session,
     queryFn: async () => {
-      let q = supabase.from("exercises").select("*").eq("archived", false).order("name");
+      // starter library (owner_id null) + my own rows
+      let q = supabase.from("exercises").select("*").or(`owner_id.is.null,owner_id.eq.${session!.user.id}`).eq("archived", false).order("name");
       if (apparatus) q = q.eq("apparatus", apparatus);
       return must(await q.returns<Exercise[]>());
     },
@@ -165,9 +171,12 @@ export function useUpsertExercise() {
 
 // ---- Classes ----
 export function useClasses() {
+  const { session } = useAuth();
   return useQuery({
-    queryKey: ["classes"],
-    queryFn: async () => must(await supabase.from("classes").select("*").order("updated_at", { ascending: false }).returns<ClassPlan[]>()),
+    queryKey: ["classes", session?.user.id],
+    enabled: !!session,
+    queryFn: async () =>
+      must(await supabase.from("classes").select("*").eq("owner_id", session!.user.id).order("updated_at", { ascending: false }).returns<ClassPlan[]>()),
   });
 }
 
@@ -275,10 +284,12 @@ export function useReorderClassItems() {
 
 // ---- Money ----
 export function useClassLogs(range?: { from: string; to: string }) {
+  const { session } = useAuth();
   return useQuery({
-    queryKey: ["class_logs", range ?? "all"],
+    queryKey: ["class_logs", range ?? "all", session?.user.id],
+    enabled: !!session,
     queryFn: async () => {
-      let q = supabase.from("class_logs").select("*").order("taught_at", { ascending: false });
+      let q = supabase.from("class_logs").select("*").eq("owner_id", session!.user.id).order("taught_at", { ascending: false });
       if (range) q = q.gte("taught_at", range.from).lt("taught_at", range.to);
       return must(await q.returns<ClassLog[]>());
     },
@@ -340,9 +351,12 @@ export type Invoice = {
 };
 
 export function useInvoices() {
+  const { session } = useAuth();
   return useQuery({
-    queryKey: ["invoices"],
-    queryFn: async () => must(await supabase.from("invoices").select("*").order("issued_at", { ascending: false }).returns<Invoice[]>()),
+    queryKey: ["invoices", session?.user.id],
+    enabled: !!session,
+    queryFn: async () =>
+      must(await supabase.from("invoices").select("*").eq("owner_id", session!.user.id).order("issued_at", { ascending: false }).returns<Invoice[]>()),
   });
 }
 

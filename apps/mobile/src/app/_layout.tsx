@@ -5,6 +5,7 @@ import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { Platform, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { Colors } from "@/constants/theme";
@@ -52,7 +53,8 @@ export default function RootLayout() {
   };
 
   return (
-    <GestureHandlerRootView style={{ flex: 1, backgroundColor: c.background }}>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: c.surface }}>
+      <View style={[{ flex: 1, backgroundColor: c.background }, Platform.OS === "web" && { width: "100%", maxWidth: 520, alignSelf: "center" }]}>
       <ThemeProvider value={theme}>
         <StatusBar style="dark" />
         <QueryProvider>
@@ -61,6 +63,7 @@ export default function RootLayout() {
           </AuthProvider>
         </QueryProvider>
       </ThemeProvider>
+      </View>
     </GestureHandlerRootView>
   );
 }
