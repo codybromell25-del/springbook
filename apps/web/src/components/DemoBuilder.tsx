@@ -218,14 +218,14 @@ export function DemoBuilder() {
   return (
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[0.95fr_1.05fr]">
       {/* Library */}
-      <div className="card min-w-0 p-5 sm:p-8">
+      <div className="card min-w-0 p-4 sm:p-8">
         <div className="flex items-baseline justify-between border-b border-ink pb-3">
           <h3 className="eyebrow !text-ink">Reformer library</h3>
           <span className="eyebrow">{LIBRARY.length} exercises</span>
         </div>
         <ul className="divide-y divide-rule">
           {LIBRARY.map((ex) => (
-            <li key={ex.id} className="flex items-center gap-4 py-2.5">
+            <li key={ex.id} className="flex items-center gap-3 py-2.5 sm:gap-4">
               <SpringDots springs={ex.springs} size={8} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[0.9375rem] leading-6">{ex.name}</p>
@@ -247,7 +247,7 @@ export function DemoBuilder() {
       </div>
 
       {/* Your class */}
-      <div className="card min-w-0 p-5 sm:p-8">
+      <div className="card min-w-0 p-4 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink pb-3">
           <h3 className="eyebrow !text-ink">Your class</h3>
           <button
@@ -264,7 +264,7 @@ export function DemoBuilder() {
         {/* Stats */}
         <dl className="mt-5 grid grid-cols-3 gap-3 border-b border-rule pb-5 sm:gap-4">
           <Stat label="Minutes" value={minutes} />
-          <Stat label="Spring changes" value={changes} animate note={tidied ? `${tidied.from} → ${tidied.to}` : null} />
+          <Stat label="Changes" longLabel="Spring changes" value={changes} animate note={tidied ? `${tidied.from} → ${tidied.to}` : null} />
           <Stat label="Exercises" value={rows.length} />
         </dl>
         <p id="demo-tidy-note" className="sr-only">
@@ -291,7 +291,7 @@ export function DemoBuilder() {
                   onDragEnd={onDragEnd}
                   onKeyDown={(e) => onRowKey(e, r.key)}
                   className={[
-                    "demo-row relative flex items-center gap-3 py-2.5 sm:gap-4",
+                    "demo-row relative flex items-center gap-2 py-2.5 sm:gap-4",
                     dragKey === r.key ? "opacity-40" : "",
                     isOver ? "demo-row-over" : "",
                   ].join(" ")}
@@ -310,7 +310,7 @@ export function DemoBuilder() {
                       <circle cx="7.5" cy="13" r="1.3" />
                     </svg>
                   </span>
-                  <span className="font-numeral w-6 shrink-0 text-lg leading-none text-ink-muted" aria-hidden="true">
+                  <span className="font-numeral w-5 shrink-0 text-base leading-none text-ink-muted sm:w-6 sm:text-lg" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <SpringDots springs={r.ex.springs} size={8} />
@@ -329,7 +329,7 @@ export function DemoBuilder() {
                       )}
                     </p>
                   </div>
-                  <div className="flex shrink-0 items-center gap-1">
+                  <div className="flex shrink-0 items-center gap-0 sm:gap-1">
                     <IconButton
                       label={`Move ${r.ex.name} up`}
                       data-move="up"
@@ -377,11 +377,14 @@ export function DemoBuilder() {
 
 function Stat({
   label,
+  longLabel,
   value,
   animate = false,
   note = null,
 }: {
   label: string;
+  /** Fuller label shown from the sm breakpoint up. */
+  longLabel?: string;
   value: number;
   animate?: boolean;
   note?: string | null;
@@ -394,7 +397,16 @@ function Stat({
   }, [value, animate]);
   return (
     <div className="min-w-0">
-      <dt className="eyebrow leading-tight">{label}</dt>
+      <dt className="eyebrow whitespace-nowrap leading-tight">
+        {longLabel ? (
+          <>
+            <span className="sm:hidden">{label}</span>
+            <span className="hidden sm:inline">{longLabel}</span>
+          </>
+        ) : (
+          label
+        )}
+      </dt>
       <dd className="mt-1 flex flex-wrap items-baseline gap-x-2">
         <span
           key={animate ? pulseKey : undefined}
@@ -421,7 +433,7 @@ function IconButton({
     <button
       type="button"
       aria-label={label}
-      className="grid h-8 w-8 place-items-center rounded-full text-ink-soft transition-colors hover:bg-paper2 hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent"
+      className="grid h-8 w-7 place-items-center rounded-full sm:w-8 text-ink-soft transition-colors hover:bg-paper2 hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent"
       {...rest}
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
