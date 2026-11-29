@@ -5,6 +5,7 @@ export default function OnboardingLayout() {
     <Stack screenOptions={{ headerShown: false, gestureEnabled: false }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="studios" />
+      <Stack.Screen name="timetable" />
       <Stack.Screen name="class" />
     </Stack>
   );

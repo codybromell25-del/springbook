@@ -6,7 +6,7 @@ import { ScrollView } from "react-native";
 
 import { Button, Card, Row, Screen, Spacer, Text, Eyebrow } from "@/components/ui";
 import { Spacing } from "@/constants/theme";
-import { formatMoney, monthRange, useClassLogs, useCreateInvoice, useInvoices, useMarkInvoicePaid, useProfile, useStudios, type Invoice } from "@/lib/data";
+import { formatMoney, isBillable, monthRange, sessionValue, useClassLogs, useCreateInvoice, useInvoices, useMarkInvoicePaid, useProfile, useStudios, type Invoice } from "@/lib/data";
 import { invoiceHtml } from "@/lib/invoice-html";
 
 /**
@@ -26,11 +26,16 @@ export default function InvoiceScreen() {
 
   const studio = studios.data?.find((s) => s.id === studioId);
   const range = monthRange();
+  // Only taught sessions (and cancellations with a fee) are invoiced — never planned ones.
   const pending = useMemo(
-    () => (logs.data ?? []).filter((l) => l.studio_id === studioId && !l.invoice_id && l.taught_at >= range.from && l.taught_at < range.to),
+    () =>
+      (logs.data ?? []).filter((l) => {
+        const when = l.scheduled_at ?? l.taught_at;
+        return l.studio_id === studioId && !l.invoice_id && isBillable(l) && when >= range.from && when < range.to;
+      }),
     [logs.data, studioId, range.from, range.to]
   );
-  const pendingTotal = pending.reduce((s, l) => s + l.pay_cents, 0);
+  const pendingTotal = pending.reduce((s, l) => s + sessionValue(l), 0);
   const past = (invoices.data ?? []).filter((i) => i.studio_id === studioId);
   const missingDetails = !profile.data?.full_name || !profile.data?.iban;
 
@@ -74,12 +79,13 @@ export default function InvoiceScreen() {
 
         <Card>
           <Row style={{ justifyContent: "space-between" }}>
-            <Text variant="bodyStrong">{pending.length} classes not yet invoiced</Text>
+            <Text variant="bodyStrong">{pending.length} taught, not yet invoiced</Text>
             <Text variant="heading">{formatMoney(pendingTotal, studio?.currency)}</Text>
           </Row>
           {pending.slice(0, 6).map((l) => (
             <Text key={l.id} variant="small" tone="textSecondary">
-              {new Date(l.taught_at).toLocaleString("en-IE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · {l.length_min} min · {formatMoney(l.pay_cents, l.currency)}
+              {new Date(l.scheduled_at ?? l.taught_at).toLocaleString("en-IE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} ·{" "}
+              {l.status === "cancelled" ? "Cancellation fee" : `${l.length_min} min`} · {formatMoney(sessionValue(l), l.currency)}
             </Text>
           ))}
           {pending.length > 6 ? <Text variant="small" tone="textMuted">+{pending.length - 6} more</Text> : null}

@@ -37,7 +37,7 @@ export default function OnboardingStudios() {
           reformer_brand: d.brand,
         });
       }
-      router.push("/onboarding/class");
+      router.push("/onboarding/timetable");
     } catch (e) {
       setError((e as Error).message);
     }
@@ -48,7 +48,7 @@ export default function OnboardingStudios() {
       step={2}
       title="Where do you teach?"
       body="Name, what they pay you per class, and which reformers they have — so spring colours match the beds."
-      onSkip={() => router.push("/onboarding/class")}
+      onSkip={() => router.push("/onboarding/timetable")}
       skipLabel="Skip for now"
       footer={<Button title={filled.length ? `Continue with ${filled.length} ${filled.length === 1 ? "studio" : "studios"}` : "Skip for now"} onPress={next} loading={upsert.isPending} />}
     >

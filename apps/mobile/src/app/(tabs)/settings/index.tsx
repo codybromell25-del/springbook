@@ -2,6 +2,7 @@ import * as Application from "expo-application";
 import { useRouter } from "expo-router";
 import { Alert, ScrollView } from "react-native";
 
+import { CalendarSettings } from "@/components/calendar-settings";
 import { Button, Card, Header, Screen, Spacer, Text } from "@/components/ui";
 import { Spacing } from "@/constants/theme";
 import { useAuth } from "@/lib/auth";
@@ -70,6 +71,9 @@ export default function Settings() {
           <Spacer size="sm" />
           <Button title="Edit" kind="secondary" onPress={() => router.push("/(tabs)/settings/invoice-details")} />
         </Card>
+        <Spacer />
+
+        <CalendarSettings />
         <Spacer size="xl" />
 
         <Button title="Sign out" kind="ghost" onPress={signOut} />

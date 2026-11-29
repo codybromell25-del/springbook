@@ -14,8 +14,13 @@ const dt = (iso: string) => new Date(iso).toLocaleString("en-IE", { weekday: "sh
 export function invoiceHtml(inv: Invoice, studio: Studio, logs: ClassLog[], me: Profile) {
   const rows = logs
     .slice()
-    .sort((a, b) => a.taught_at.localeCompare(b.taught_at))
-    .map((l) => `<tr><td>${esc(dt(l.taught_at))}</td><td>Pilates class · ${l.length_min} min${l.headcount ? ` · ${l.headcount} people` : ""}</td><td class="r">${formatMoney(l.pay_cents, l.currency)}</td></tr>`)
+    .sort((a, b) => (a.scheduled_at ?? a.taught_at).localeCompare(b.scheduled_at ?? b.taught_at))
+    .map((l) => {
+      const when = esc(dt(l.scheduled_at ?? l.taught_at));
+      const name = l.title ? `${esc(l.title)} · ` : "";
+      if (l.status === "cancelled") return `<tr><td>${when}</td><td>${name}Cancellation fee</td><td class="r">${formatMoney(l.cancellation_fee_cents, l.currency)}</td></tr>`;
+      return `<tr><td>${when}</td><td>${name}Pilates class · ${l.length_min} min${l.headcount ? ` · ${l.headcount} people` : ""}</td><td class="r">${formatMoney(l.pay_cents, l.currency)}</td></tr>`;
+    })
     .join("");
   const total = formatMoney(inv.total_cents, inv.currency);
   const from = [me.trading_name || me.full_name, me.trading_name && me.full_name ? `t/a ${me.full_name}` : null, me.address].filter(Boolean);

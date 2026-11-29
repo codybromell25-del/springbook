@@ -23,7 +23,7 @@ function mmss(sec: number) {
  */
 export default function RunThrough() {
   useKeepAwake(undefined, { suppressDeactivateWarnings: true });
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, sessionId } = useLocalSearchParams<{ id: string; sessionId?: string }>();
   const router = useRouter();
   const c = useColors();
   const { width, height } = useWindowDimensions();
@@ -106,7 +106,7 @@ export default function RunThrough() {
       </View>
 
       {done ? (
-        <Pressable style={styles.center} onPress={() => router.replace({ pathname: "/(tabs)/plan/[id]/log", params: { id: id! } })}>
+        <Pressable style={styles.center} onPress={() => router.replace({ pathname: "/(tabs)/plan/[id]/log", params: sessionId ? { id: id!, sessionId } : { id: id! } })}>
           <Text variant="display" style={{ textAlign: "center" }}>
             That&apos;s the class.
           </Text>

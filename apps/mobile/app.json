@@ -41,6 +41,13 @@
       "expo-sharing",
       "expo-apple-authentication",
       [
+        "expo-calendar",
+        {
+          "calendarPermission": "Spring Notes reads your calendar to import your classes and writes your schedule back to it.",
+          "remindersPermission": "Spring Notes does not use reminders."
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#F4EFE6",

@@ -70,6 +70,13 @@ export type ClassItem = {
   note: string | null;
 };
 
+export type SessionStatus = "planned" | "taught" | "cancelled" | "covered";
+
+/**
+ * A session: planned (from the schedule), taught (money owed), cancelled
+ * (optional fee) or covered (someone else taught it; no pay). Historic
+ * "class logs" are taught sessions.
+ */
 export type ClassLog = {
   id: string;
   class_id: string | null;
@@ -83,7 +90,34 @@ export type ClassLog = {
   next_time: string | null;
   invoice_id: string | null;
   paid_at: string | null;
+  status: SessionStatus;
+  slot_id: string | null;
+  scheduled_at: string | null;
+  scheduled_on: string | null;
+  title: string | null;
+  cancellation_fee_cents: number;
+  cancelled_reason: string | null;
+  calendar_event_id: string | null;
+  confirmed_at: string | null;
 };
+
+/** What a session is worth to the instructor given its status (mirrors session_value_cents in SQL). */
+export function sessionValue(l: Pick<ClassLog, "status" | "pay_cents" | "cancellation_fee_cents">) {
+  switch (l.status) {
+    case "taught":
+    case "planned":
+      return l.pay_cents;
+    case "cancelled":
+      return l.cancellation_fee_cents ?? 0;
+    default:
+      return 0;
+  }
+}
+
+/** Confirmed money: taught pay plus any cancellation fees. Planned sessions are not yet earned. */
+export function isBillable(l: Pick<ClassLog, "status" | "cancellation_fee_cents">) {
+  return l.status === "taught" || (l.status === "cancelled" && (l.cancellation_fee_cents ?? 0) > 0);
+}
 
 export type Profile = {
   id: string;
@@ -598,12 +632,29 @@ export function useClassLogs(range?: { from: string; to: string }) {
   });
 }
 
+/** Fields needed to record a taught class; schedule columns are optional and default to a confirmed taught session. */
+export type LogInsert = Pick<ClassLog, "class_id" | "studio_id" | "taught_at" | "length_min" | "headcount" | "pay_cents" | "currency" | "what_worked" | "next_time"> &
+  Partial<Pick<ClassLog, "status" | "slot_id" | "scheduled_at" | "title" | "cancellation_fee_cents" | "cancelled_reason" | "confirmed_at" | "calendar_event_id">>;
+
 export function useLogClass() {
   const qc = useQueryClient();
   const { session } = useAuth();
   return useMutation({
-    mutationFn: async (log: Omit<ClassLog, "id" | "invoice_id" | "paid_at">) =>
-      must(await supabase.from("class_logs").insert({ ...log, owner_id: session!.user.id }).select().single<ClassLog>()),
+    mutationFn: async (log: LogInsert) =>
+      must(
+        await supabase
+          .from("class_logs")
+          .insert({
+            status: "taught",
+            scheduled_at: log.taught_at,
+            confirmed_at: new Date().toISOString(),
+            cancellation_fee_cents: 0,
+            ...log,
+            owner_id: session!.user.id,
+          })
+          .select()
+          .single<ClassLog>()
+      ),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["class_logs"] }),
   });
 }
@@ -674,7 +725,7 @@ export function useCreateInvoice() {
       const uid = session!.user.id;
       const profile = must(await supabase.from("profiles").select("invoice_prefix,next_invoice_number").eq("id", uid).single<Pick<Profile, "invoice_prefix" | "next_invoice_number">>());
       const number = `${profile.invoice_prefix}-${String(profile.next_invoice_number).padStart(4, "0")}`;
-      const total = logs.reduce((s, l) => s + l.pay_cents, 0);
+      const total = logs.reduce((s, l) => s + sessionValue(l), 0);
       const due = new Date(); due.setDate(due.getDate() + 14);
       const inv = must(
         await supabase
