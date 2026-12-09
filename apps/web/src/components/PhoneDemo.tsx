@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -13,8 +12,8 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { ScreenEyebrow as Eyebrow, springClass, type Spring } from "@/components/PhoneMock";
-import { ShadowPhone } from "@/components/Showcase";
+import { ScreenEyebrow as Eyebrow, type Spring } from "@/components/PhoneMock";
+import { DemoLayout, Dots, PulseNumeral, ToastBar, prefersReducedMotion, useToast, type Step, type Toast } from "@/components/phone-ui";
 
 /* ------------------------------------------------------------------ */
 /*  Data — a small reformer library in Balanced Body colours           */
@@ -178,43 +177,12 @@ function starterRows(): Row[] {
   });
 }
 
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 /* ------------------------------------------------------------------ */
 /*  Shared bits                                                        */
 /* ------------------------------------------------------------------ */
 
-/** Spring dots at app sizing: 7px dots, 3px gaps. */
-function Dots({ springs, size = 7, gap = 3 }: { springs: Spring[]; size?: number; gap?: number }) {
-  return (
-    <span className="inline-flex shrink-0 items-center" style={{ gap }} aria-hidden="true">
-      {springs.map((s, i) => (
-        <span key={i} className={`rounded-full ${springClass[s]}`} style={{ width: size, height: size }} />
-      ))}
-    </span>
-  );
-}
-
 function springsLabel(springs: Spring[]): string {
   return springs.join(" and ") + (springs.length > 1 ? " springs" : " spring");
-}
-
-function PulseNumeral({ value, className = "" }: { value: number; className?: string }) {
-  const [pulse, setPulse] = useState(0);
-  const prev = useRef(value);
-  useEffect(() => {
-    if (prev.current !== value) {
-      prev.current = value;
-      setPulse((k) => k + 1);
-    }
-  }, [value]);
-  return (
-    <span key={pulse} className={`inline-block origin-left ${pulse > 0 ? "pd-pulse" : ""} ${className}`}>
-      {value}
-    </span>
-  );
 }
 
 function Handle() {
@@ -224,8 +192,6 @@ function Handle() {
     </svg>
   );
 }
-
-type Toast = { id: number; text: string; action?: { label: string; onPress: () => void } };
 
 /* ------------------------------------------------------------------ */
 /*  The mini-app                                                       */
@@ -237,22 +203,12 @@ function MiniApp({ onProgress }: { onProgress: (p: Partial<Progress>) => void })
   const [rows, setRows] = useState<Row[]>(starterRows);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [runOpen, setRunOpen] = useState(false);
-  const [toast, setToast] = useState<Toast | null>(null);
+  const [toast, showToast, clearToast] = useToast();
   const [fresh, setFresh] = useState<string[]>([]);
   const [announce, setAnnounce] = useState("");
-  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const addedThisSheet = useRef<string[]>([]);
   const addBtnRef = useRef<HTMLButtonElement>(null);
   const runBtnRef = useRef<HTMLButtonElement>(null);
-
-  const showToast = useCallback((t: Omit<Toast, "id">) => {
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    const id = Date.now();
-    setToast({ id, ...t });
-    toastTimer.current = setTimeout(() => setToast((cur) => (cur?.id === id ? null : cur)), 6000);
-  }, []);
-
-  useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current); }, []);
 
   function addExercise(ex: Exercise) {
     const key = nextKey(ex.id);
@@ -263,7 +219,7 @@ function MiniApp({ onProgress }: { onProgress: (p: Partial<Progress>) => void })
 
   function openSheet() {
     addedThisSheet.current = [];
-    setToast(null);
+    clearToast();
     setSheetOpen(true);
   }
 
@@ -280,7 +236,7 @@ function MiniApp({ onProgress }: { onProgress: (p: Partial<Progress>) => void })
   }
 
   function openRun() {
-    setToast(null);
+    clearToast();
     setRunOpen(true);
     onProgress({ ran: true });
   }
@@ -320,30 +276,7 @@ function MiniApp({ onProgress }: { onProgress: (p: Partial<Progress>) => void })
       <RunThrough open={runOpen} rows={rows} onClose={closeRun} onLog={logClass} />
 
       {/* Toast — absolutely positioned so nothing shifts */}
-      <div className="pointer-events-none absolute inset-x-0 top-2 z-40 flex justify-center px-3" aria-live="polite">
-        {toast ? (
-          <div key={toast.id} className="pd-toast pointer-events-auto inline-flex h-[30px] max-w-full items-center gap-2 rounded-full bg-ink pl-3.5 pr-1.5 text-[11px] font-medium text-paper shadow-[0_8px_24px_-8px_rgba(20,18,14,.5)]">
-            <span className="truncate">{toast.text}</span>
-            {toast.action ? (
-              <>
-                <span className="text-paper/40" aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    toast.action?.onPress();
-                    setToast(null);
-                  }}
-                  className="h-[22px] rounded-full px-2 font-semibold text-paper underline decoration-paper/40 underline-offset-2 hover:decoration-paper focus-visible:outline-paper"
-                >
-                  {toast.action.label}
-                </button>
-              </>
-            ) : (
-              <span className="w-1" />
-            )}
-          </div>
-        ) : null}
-      </div>
+      <ToastBar toast={toast} onDismiss={clearToast} />
 
       <div className="sr-only" aria-live="polite">
         {announce}
@@ -658,7 +591,7 @@ function Builder({
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[12px] leading-tight text-ink">{r.ex.name}</span>
                     {change ? (
-                      <Eyebrow brass className="mt-[3px] !text-[7.5px]">
+                      <Eyebrow className="mt-[3px] !text-[7.5px] !text-coral">
                         Spring change
                       </Eyebrow>
                     ) : null}
@@ -1080,7 +1013,7 @@ function RunThrough({
           </div>
 
           <div className="mx-4 border-t border-rule pt-3 pb-1 text-center">
-            <Eyebrow brass>{next ? (changeNext ? "Next · Spring change" : "Next") : "Next · Finish"}</Eyebrow>
+            <Eyebrow className={changeNext ? "!text-coral" : "eyebrow-brass"}>{next ? (changeNext ? "Next · Spring change" : "Next") : "Next · Finish"}</Eyebrow>
             <p className="font-heading mt-1.5 inline-flex items-center gap-2 text-[16px] text-ink">
               {next ? next.ex.name : "That's the class"}
               {next ? <Dots springs={next.ex.springs} size={7} /> : null}
@@ -1128,7 +1061,7 @@ function RunThrough({
 /*  Section — headline, guided prompts, the phone                       */
 /* ------------------------------------------------------------------ */
 
-const STEPS = [
+const STEPS: readonly Step[] = [
   { title: "Add two exercises", hint: "Tap Add exercise, pick from the library.", short: "Add two" },
   { title: "Tap Tidy springs", hint: "Watch the changes fall.", short: "Tidy" },
   { title: "Start the run-through", hint: "Tap the right side to go next.", short: "Run" },
@@ -1145,115 +1078,22 @@ export function PhoneDemo() {
   }, []);
 
   const done = [progress.added >= 2, progress.tidied, progress.ran];
-  const allDone = done.every(Boolean);
-  const current = done.findIndex((d) => !d);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14">
-      {/* Copy + prompts */}
-      <div className="min-w-0 text-center lg:text-left">
-        <p className="eyebrow">The builder</p>
-        <h2 className="font-headline mt-4 text-[2.5rem] sm:text-[3rem]">
+    <DemoLayout
+      eyebrow="The builder"
+      title={
+        <>
           Try it. <em>No sign-up.</em>
-        </h2>
-        <p className="mx-auto mt-5 max-w-[26rem] text-ink-soft lg:mx-0">
-          This is the real builder. Add a few exercises, tidy the springs, then run it.
-        </p>
-
-        {/* Desktop: cards */}
-        <ol className="mt-8 hidden gap-3 lg:grid" aria-label="Three things to try">
-          {STEPS.map((s, i) => {
-            const isDone = done[i];
-            const isCurrent = i === current;
-            return (
-              <li
-                key={s.title}
-                aria-current={isCurrent ? "step" : undefined}
-                className={`flex items-center gap-4 rounded-2xl border bg-white px-4 py-3.5 transition-colors ${
-                  isCurrent ? "border-ink" : "border-rule"
-                } ${isDone ? "text-ink-muted" : "text-ink"}`}
-              >
-                <StepMark n={i + 1} done={isDone} current={isCurrent} />
-                <span className="min-w-0">
-                  <span className={`block text-[0.9375rem] font-semibold leading-5 ${isDone ? "line-through decoration-ink-muted/60" : ""}`}>
-                    {s.title}
-                  </span>
-                  <span className="block text-[0.8125rem] leading-5 text-ink-muted">{isDone ? "Done" : s.hint}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-
-        <div className="mt-6 hidden h-12 lg:block" aria-live="polite">
-          {allDone ? (
-            <Link href="/#waitlist" className="btn btn-primary pd-toast">
-              Join the waitlist <span aria-hidden="true" className="ml-1.5">→</span>
-            </Link>
-          ) : null}
-        </div>
-      </div>
-
-      {/* Phone */}
-      <div className="min-w-0">
-        {/* Mobile: single-line stepper */}
-        <ol className="mb-5 flex items-center justify-center gap-1.5 lg:hidden" aria-label="Three things to try">
-          {STEPS.map((s, i) => {
-            const isDone = done[i];
-            const isCurrent = i === current;
-            return (
-              <li
-                key={s.title}
-                aria-current={isCurrent ? "step" : undefined}
-                className={`inline-flex h-8 min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full border bg-white pl-1.5 pr-2.5 text-[0.75rem] font-semibold ${
-                  isCurrent ? "border-ink text-ink" : "border-rule text-ink-muted"
-                }`}
-              >
-                <StepMark n={i + 1} done={isDone} current={isCurrent} small />
-                <span className={isDone ? "line-through decoration-ink-muted/60" : ""}>{s.short}</span>
-              </li>
-            );
-          })}
-        </ol>
-        {allDone ? (
-          <div className="mb-5 flex justify-center lg:hidden">
-            <Link href="/#waitlist" className="btn btn-primary btn-sm pd-toast">
-              Join the waitlist <span aria-hidden="true" className="ml-1.5">→</span>
-            </Link>
-          </div>
-        ) : null}
-
-        <div className="mx-auto h-[640px] w-[300px] lg:h-[736px] lg:w-[345px]">
-          <div className="origin-top-left lg:scale-[1.15]">
-            <ShadowPhone>
-              <MiniApp onProgress={onProgress} />
-            </ShadowPhone>
-          </div>
-        </div>
-        <p className="mt-5 text-center text-xs text-ink-muted lg:hidden">Nothing here is saved — it&apos;s the app, not a video.</p>
-      </div>
-    </div>
-  );
-}
-
-function StepMark({ n, done, current, small = false }: { n: number; done: boolean; current: boolean; small?: boolean }) {
-  const size = small ? "h-5 w-5 text-[0.6875rem]" : "h-8 w-8 text-[0.9375rem]";
-  if (done) {
-    return (
-      <span className={`grid ${size} shrink-0 place-items-center rounded-full bg-ink text-white`} aria-label="Done">
-        <svg width={small ? 10 : 13} height={small ? 10 : 13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M5 12.5l4.5 4.5L19 7.5" />
-        </svg>
-      </span>
-    );
-  }
-  return (
-    <span
-      className={`font-numeral grid ${size} shrink-0 place-items-center rounded-full border ${
-        current ? "border-ink text-ink" : "border-rule text-ink-muted"
-      }`}
+        </>
+      }
+      blurb="This is the real builder. Add a few exercises, tidy the springs, then run it."
+      steps={STEPS}
+      done={done}
+      stepsLabel="Three things to try"
+      note={<>Nothing here is saved — it&apos;s the app, not a video.</>}
     >
-      {n}
-    </span>
+      <MiniApp onProgress={onProgress} />
+    </DemoLayout>
   );
 }

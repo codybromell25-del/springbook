@@ -65,7 +65,7 @@ export function PlanScreen() {
             <span className="flex-1 min-w-0">
               <span className="block truncate text-[12px] leading-tight text-ink">{e.name}</span>
               {e.change ? (
-                <Eyebrow brass className="mt-[3px] !text-[7.5px]">
+                <Eyebrow className="mt-[3px] !text-[7.5px] !text-coral">
                   Spring change
                 </Eyebrow>
               ) : null}
@@ -118,7 +118,7 @@ export function RunThroughScreen() {
       </div>
 
       <div className="mt-6 border-t border-rule pt-4 text-center">
-        <Eyebrow brass>Next · Spring change</Eyebrow>
+        <Eyebrow className="!text-coral">Next · Spring change</Eyebrow>
         <p className="font-heading mt-2 inline-flex items-center gap-2 text-[18px] text-ink">
           Semi Circle
           <SpringDots springs={["red"]} size={8} />

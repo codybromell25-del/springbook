@@ -31,7 +31,7 @@ export function HeroStage() {
       {/* Desktop / tablet: three phones. */}
       <div
         aria-hidden="true"
-        className="panel relative hidden h-[560px] overflow-hidden sm:block lg:h-[600px]"
+        className="panel panel-stage relative hidden h-[560px] overflow-hidden sm:block lg:h-[600px]"
       >
         {/* Left — Home */}
         <div
@@ -60,7 +60,7 @@ export function HeroStage() {
       </div>
 
       {/* Mobile: one phone. */}
-      <div aria-hidden="true" className="panel relative h-[420px] overflow-hidden sm:hidden">
+      <div aria-hidden="true" className="panel panel-stage relative h-[420px] overflow-hidden sm:hidden">
         <div className="absolute left-1/2 top-[40px] origin-top -translate-x-1/2 transform-gpu scale-[0.82]">
           <ShadowPhone>
             <HomeScreen />
@@ -108,7 +108,7 @@ const proofs: { title: string; body: string; fragment: ReactNode }[] = [
         </div>
         <div className="mt-3 flex items-center gap-2">
           <span className="h-px flex-1 bg-rule" />
-          <span className="eyebrow !text-[10px] text-ink">Spring change</span>
+          <span className="eyebrow !text-[10px] !text-coral">Spring change</span>
           <span className="h-px flex-1 bg-rule" />
         </div>
       </div>
@@ -211,7 +211,7 @@ export function FeatureCards() {
           key={f.id}
           className="card card-hover relative min-h-[520px] overflow-hidden p-8 sm:p-10"
         >
-          <p className="eyebrow">{f.eyebrow}</p>
+          <p className="eyebrow eyebrow-dot">{f.eyebrow}</p>
           <FeatureHead head={f.head} className="mt-3" />
           <p className="mt-4 max-w-[26rem] text-[1.0625rem] leading-7 text-ink-soft">{f.caption}</p>
           <div
@@ -227,7 +227,7 @@ export function FeatureCards() {
       <article className="card card-hover relative overflow-hidden md:col-span-2">
         <div className="grid md:grid-cols-[1.05fr_0.95fr]">
           <div className="p-8 sm:p-10 lg:p-12">
-            <p className="eyebrow">Money</p>
+            <p className="eyebrow eyebrow-dot">Money</p>
             <FeatureHead head={["Know what ", "you're owed"]} className="mt-3" />
             <p className="mt-4 max-w-[28rem] text-[1.0625rem] leading-7 text-ink-soft">
               Your timetable does the bookkeeping. Expected earnings before the month starts, taught earnings
@@ -282,7 +282,7 @@ export function MoneyShowcase() {
       >
         <div className="flex items-center justify-between">
           <span className="eyebrow !text-[10px]">Invoice</span>
-          <span className="inline-flex h-6 items-center rounded-full bg-ink px-2.5 text-[11px] font-semibold text-white">
+          <span className="inline-flex h-6 items-center rounded-full bg-sage px-2.5 text-[11px] font-semibold text-white">
             Paid
           </span>
         </div>

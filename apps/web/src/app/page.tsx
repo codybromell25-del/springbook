@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CalendarDemo } from "@/components/CalendarDemo";
 import { PhoneDemo } from "@/components/PhoneDemo";
 import {
   FeatureCards,
@@ -73,7 +74,7 @@ export default function Home() {
       {/* 2. Hero */}
       <section className="pt-16 sm:pt-24">
         <Container className="text-center">
-          <p className="eyebrow">For freelance Pilates instructors</p>
+          <p className="eyebrow eyebrow-dot">For freelance Pilates instructors</p>
           <h1 className="font-headline mx-auto mt-5 max-w-[16ch] text-[2.5rem] sm:text-[4rem] lg:text-[5rem]">
             The one app a freelance Pilates instructor <em>needs</em>.
           </h1>
@@ -101,7 +102,7 @@ export default function Home() {
       <section id="features" className="scroll-mt-20 py-18 sm:py-24">
         <Container>
           <div className="mx-auto max-w-[40rem] text-center">
-            <p className="eyebrow">What&apos;s inside</p>
+            <p className="eyebrow eyebrow-dot">What&apos;s inside</p>
             <h2 className="font-headline mt-4 text-[2.5rem] sm:text-[3rem]">
               Four parts, <em>all linked</em>.
             </h2>
@@ -124,12 +125,25 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* 5b. Connect your calendar */}
+      <section id="calendar" className="scroll-mt-20 pb-18 sm:pb-24">
+        <Container>
+          <div className="overflow-hidden rounded-[2rem] bg-sage-soft px-5 py-12 sm:px-10 sm:py-16 lg:px-14">
+            <CalendarDemo />
+          </div>
+          <p className="mx-auto mt-5 max-w-[40rem] text-center text-sm text-ink-muted">
+            On your phone this reads your Google or Apple calendar directly — no copy-paste. Two-way Google sync is on
+            the roadmap.
+          </p>
+        </Container>
+      </section>
+
       {/* 6. How your money works */}
       <section className="bg-paper2 py-18 sm:py-24">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
-              <p className="eyebrow">How your money works</p>
+              <p className="eyebrow eyebrow-dot">How your money works</p>
               <h2 className="font-headline mt-4 text-[2.5rem] sm:text-[3rem]">
                 Money that <em>adds itself up</em>.
               </h2>
@@ -159,7 +173,7 @@ export default function Home() {
       <section id="pricing" className="scroll-mt-20 py-18 sm:py-24">
         <Container>
           <div className="mx-auto max-w-[40rem] text-center">
-            <p className="eyebrow">Pricing</p>
+            <p className="eyebrow eyebrow-dot">Pricing</p>
             <h2 className="font-headline mt-4 text-[2.5rem] sm:text-[3rem]">
               Less than a third of <em>one class</em>.
             </h2>
@@ -168,32 +182,35 @@ export default function Home() {
               phone.
             </p>
           </div>
-          <div className="card mx-auto mt-12 max-w-[760px] p-8 text-center sm:p-12">
-            <p className="flex flex-wrap items-baseline justify-center gap-x-2">
-              <span className="font-headline text-[4.5rem] !tracking-[-0.05em] text-ink sm:text-[6rem]">
-                {site.pricing.monthly}
-              </span>
-              <span className="text-lg font-medium text-ink-muted">/month</span>
-            </p>
-            <p className="mt-2 text-ink-soft">
-              or <span className="font-semibold text-ink">{site.pricing.yearly}</span> a year — two months free
-            </p>
-            <ul className="mx-auto mt-10 grid max-w-[600px] gap-x-8 gap-y-4 text-left sm:grid-cols-2">
-              {pricingIncludes.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-[1.0625rem] leading-7">
-                  <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ink text-white">
-                    <IconCheck className="h-3 w-3" />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10">
-              <Link href="/#waitlist" className="btn btn-primary w-full sm:w-auto sm:min-w-[220px]">
-                Join the waitlist
-              </Link>
+          <div className="card mx-auto mt-12 max-w-[760px] overflow-hidden text-center">
+            <p className="eyebrow !text-ink border-b border-butter bg-butter-soft py-2.5">{site.pricing.trialDays}-day free trial</p>
+            <div className="p-8 sm:p-12">
+              <p className="flex flex-wrap items-baseline justify-center gap-x-2">
+                <span className="font-headline text-[4.5rem] !tracking-[-0.05em] text-ink sm:text-[6rem]">
+                  {site.pricing.monthly}
+                </span>
+                <span className="text-lg font-medium text-ink-muted">/month</span>
+              </p>
+              <p className="mt-2 text-ink-soft">
+                or <span className="font-semibold text-ink">{site.pricing.yearly}</span> a year — two months free
+              </p>
+              <ul className="mx-auto mt-10 grid max-w-[600px] gap-x-8 gap-y-4 text-left sm:grid-cols-2">
+                {pricingIncludes.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-[1.0625rem] leading-7">
+                    <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sage text-white">
+                      <IconCheck className="h-3 w-3" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-10">
+                <Link href="/#waitlist" className="btn btn-primary w-full sm:w-auto sm:min-w-[220px]">
+                  Join the waitlist
+                </Link>
+              </div>
+              <p className="mt-4 text-sm text-ink-muted">Prices include VAT · Cancel any time</p>
             </div>
-            <p className="mt-4 text-sm text-ink-muted">Prices include VAT · Cancel any time</p>
           </div>
         </Container>
       </section>
@@ -202,7 +219,7 @@ export default function Home() {
       <section id="faq" className="scroll-mt-20 bg-paper2 py-18 sm:py-24">
         <Container>
           <div className="mx-auto max-w-[40rem] text-center">
-            <p className="eyebrow">Questions</p>
+            <p className="eyebrow eyebrow-dot">Questions</p>
             <h2 className="font-headline mt-4 text-[2.5rem] sm:text-[3rem]">
               Asked <em>often</em>.
             </h2>
@@ -226,7 +243,7 @@ export default function Home() {
         <Container className="text-center">
           <p className="eyebrow !text-white/60">Launching</p>
           <h2 className="font-headline mx-auto mt-4 max-w-[18ch] text-[2.5rem] text-white sm:text-[3.5rem]">
-            First instructor builds open <em>January 2027</em>.
+            First instructor builds open <em className="text-butter">January 2027</em>.
           </h2>
           <p className="mx-auto mt-5 max-w-[30rem] text-white/70">
             Join the waitlist and we&apos;ll send one email when it&apos;s ready, with a {site.pricing.trialDays}

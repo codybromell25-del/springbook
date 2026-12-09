@@ -27,6 +27,13 @@
   --spring-blue: #4a7fc4;
   --spring-red: #c94a44;
   --spring-green: #4f9a66;
+  /* Retro accents — a splash, used deliberately. Sage is the primary accent (6.4:1 on paper). */
+  --sage: #2f6b4f;
+  --sage-soft: #dce8dc;
+  --butter: #f3d36b;
+  --butter-soft: #fbf1c7;
+  --coral: #e07a5f;
+  --coral-soft: #f9e1d8;
   /* Phone mock: the device body is always dark ink. */
   --phone-bezel: #141210;
   --phone-bezel-edge: #3a352d;
@@ -58,6 +65,12 @@
   --color-spring-blue: var(--spring-blue);
   --color-spring-red: var(--spring-red);
   --color-spring-green: var(--spring-green);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-butter: var(--butter);
+  --color-butter-soft: var(--butter-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
   --font-sans: var(--font-stack-sans);
   --font-headline: var(--font-stack-headline);
   --font-display: var(--font-stack-headline);
@@ -100,7 +113,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--sage);
   outline-offset: 3px;
 }
 
@@ -130,6 +143,13 @@ body {
   font-weight: 400;
   letter-spacing: -0.015em;
   font-size: 1.04em;
+  color: var(--sage);
+}
+.font-headline em.text-butter {
+  color: var(--butter);
+}
+.font-display em.text-ink-soft {
+  color: var(--ink-soft);
 }
 
 /* Headings and sub-headings. */
@@ -163,6 +183,20 @@ body {
 }
 .eyebrow-brass {
   color: var(--brass);
+}
+/* Section eyebrows (outside the phone mocks) carry a small sage dot. */
+.eyebrow-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.eyebrow-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sage);
+  flex: none;
 }
 
 /* Hairline rules */
@@ -209,6 +243,11 @@ body {
   background: var(--paper2);
   border-radius: 2rem; /* 32px */
 }
+/* Hero stage: flat two-tone — paper2 with a 1px inset butter-soft top edge. */
+.panel-stage {
+  background: #f1f0ec;
+  box-shadow: inset 0 1px 0 var(--butter-soft), inset 0 2px 0 color-mix(in srgb, var(--butter) 35%, transparent);
+}
 .phone-shadow {
   box-shadow: inset 0 0 0 1px var(--phone-bezel-edge), var(--shadow-phone);
 }
@@ -246,8 +285,8 @@ body {
   border: 1px solid var(--ink);
 }
 .btn-primary:hover {
-  background: var(--ink-hover);
-  border-color: var(--ink-hover);
+  background: var(--sage);
+  border-color: var(--sage);
   color: var(--white);
 }
 .btn-accent {
@@ -256,8 +295,8 @@ body {
   border: 1px solid var(--accent);
 }
 .btn-accent:hover {
-  background: var(--ink-hover);
-  border-color: var(--ink-hover);
+  background: var(--sage);
+  border-color: var(--sage);
   color: var(--accent-ink);
 }
 .btn-outline {
@@ -266,8 +305,8 @@ body {
   border: 1px solid var(--ink);
 }
 .btn-outline:hover {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--sage);
+  border-color: var(--sage);
   color: var(--white);
 }
 .btn-light {
@@ -308,8 +347,8 @@ body {
   color: var(--ink-muted);
 }
 .input:focus {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(20, 18, 14, 0.08);
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sage) 16%, transparent);
 }
 .input[aria-invalid="true"] {
   border-color: var(--danger);
@@ -342,8 +381,9 @@ body {
   color: var(--ink-soft);
   transition: color 150ms ease;
 }
-.nav-link:hover {
-  color: var(--ink);
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--sage);
 }
 
 /* ---------- Legal / long-form pages ---------- */
@@ -595,6 +635,32 @@ body {
     transform: none;
   }
 }
+.pd-sweep {
+  animation: pd-sweep 900ms ease-out;
+}
+@keyframes pd-sweep {
+  0%,
+  25% {
+    background-color: var(--sage-soft);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.pd-spring-dot {
+  animation: pd-spring-dot 900ms cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+@keyframes pd-spring-dot {
+  0%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .pd-layer,
   .pd-layer.is-open,
@@ -607,8 +673,12 @@ body {
   .pd-bounce,
   .pd-toast,
   .pd-new,
-  .pd-fade {
+  .pd-fade,
+  .pd-sweep {
     animation: none;
+  }
+  .pd-spring-dot {
+    animation-duration: 2400ms;
   }
 }
 
